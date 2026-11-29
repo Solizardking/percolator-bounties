@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUND 4 // PERCOLATOR — THE HUNT · bounty.clawdcompute.us</title>
+<meta name="description" content="Round 4 of toly's Percolator live-market bounty: four execution windows, three deepdives, five re-pins, 286,757 fork transactions, zero captures. The prize is intact — the full interactive record.">
+<meta property="og:title" content="PERCOLATOR ROUND 4 — UNCLAIMED">
+<meta property="og:description" content="Prize $422.99 USDC intact, conservation exact. 3 vectors monitored, 19 closed. The full hunt record, interactively.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bounty.clawdcompute.us/round4">
+<meta name="theme-color" content="#050807">
+<style>
+  :root{
+    --bg:#050807; --bg2:#070c09; --panel:#0a120d; --panel2:#0d1710;
+    --line:#1d3325; --line2:#2a4a34;
+    --grn:#14f195; --grn-dim:#0e9f66; --phos:#00ff9c;
+    --amber:#ffb000; --red:#ff4d4d; --purp:#9945ff; --blue:#4da3ff;
+    --txt:#c9e8d4; --mut:#6f8f7c; --dim:#47634f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{background:var(--bg)}
+  body{
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(153,69,255,.08), transparent 60%),
+      radial-gradient(900px 420px at 85% 0%, rgba(20,241,149,.06), transparent 60%),
+      linear-gradient(rgba(20,241,149,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,241,149,.025) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto, auto, 34px 34px, 34px 34px, auto;
+    color:var(--txt);
+    font-family:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size:15px; line-height:1.55;
+    padding:0 16px 64px;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  .wrap{max-width:1060px; margin:0 auto}
+  a{color:var(--grn); text-decoration:none; border-bottom:1px dotted var(--grn-dim)}
+  a:hover{color:var(--phos); border-bottom-color:var(--phos)}
+  .topbar{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    padding:14px 2px 10px; border-bottom:1px solid var(--line);
+    color:var(--mut); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); display:inline-block; margin-right:6px}
+  .topbar nav{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+  .topbar nav a{border-bottom:none; color:var(--mut)}
+  .topbar nav a:hover{color:var(--phos)}
+  header{padding:38px 0 8px}
+  .kicker{color:var(--amber); letter-spacing:.28em; font-size:12.5px; text-transform:uppercase}
+  h1{
+    font-size:clamp(34px, 6.4vw, 64px); line-height:1.02; font-weight:800; letter-spacing:-.01em;
+    color:#eafff3; margin:10px 0 6px; text-transform:uppercase;
+    text-shadow:0 0 22px rgba(153,69,255,.35);
+  }
+  h1 .x{color:var(--purp)} h1 .g{color:var(--grn)}
+  .sub{color:var(--mut); max-width:800px}
+  .cursor{display:inline-block; width:10px; height:1.05em; background:var(--grn); vertical-align:text-bottom; animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .statusline{
+    margin:22px 0 0; border:1px solid var(--amber); background:rgba(255,176,0,.05);
+    padding:12px 16px; display:flex; flex-wrap:wrap; gap:6px 26px; align-items:baseline;
+  }
+  .statusline .st{color:var(--amber); font-weight:800; letter-spacing:.14em}
+  .statusline b{color:#fff3d6}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px}
+  .card{
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); padding:16px 16px 14px; position:relative;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--purp), var(--grn))}
+  .card h3{font-size:11.5px; letter-spacing:.22em; color:var(--mut); text-transform:uppercase; font-weight:600}
+  .card .big{font-size:29px; font-weight:800; color:#eafff3; margin-top:6px}
+  .card .big.g{color:var(--grn)} .card .big.a{color:var(--amber)} .card .big.p{color:#c99aff}
+  .card .note{color:var(--mut); font-size:13px; margin-top:4px}
+  section{margin-top:40px}
+  h2{
+    font-size:19px; letter-spacing:.06em; text-transform:uppercase; color:#eafff3;
+    border-bottom:1px solid var(--line2); padding-bottom:8px; margin-bottom:14px;
+  }
+  h2 .n{color:var(--grn-dim)}
+  p{margin:10px 0; max-width:880px}
+  .dim{color:var(--mut)} .small{font-size:13px}
+  code{background:#0e1a12; border:1px solid var(--line); padding:0 5px; border-radius:3px; color:var(--phos); font-size:.92em}
+  .addr{word-break:break-all}
+  /* timeline */
+  .tl{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+  .tl button{
+    background:var(--panel); border:1px solid var(--line); color:var(--txt); cursor:pointer;
+    font:inherit; font-size:12.5px; text-align:left; padding:10px 11px; letter-spacing:.02em;
+  }
+  .tl button:hover{border-color:var(--grn-dim)}
+  .tl button.on{border-color:var(--purp); background:var(--panel2); box-shadow:inset 0 0 0 1px var(--purp)}
+  .tl button .d{color:var(--amber); font-size:11px; letter-spacing:.14em; display:block; margin-bottom:3px}
+  .tl button .t{font-weight:700; color:#eafff3}
+  .tldetail{border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); padding:16px 18px; margin-top:12px; min-height:110px}
+  .tldetail h3{color:#eafff3; font-size:16px; margin-bottom:6px}
+  .tldetail h3 .d{color:var(--amber); font-size:12px; letter-spacing:.14em; margin-right:10px}
+  /* vector table */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .filters button{
+    background:var(--panel); border:1px solid var(--line); color:var(--mut); cursor:pointer;
+    font:inherit; font-size:12.5px; padding:7px 14px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .filters button.on{color:#eafff3; border-color:var(--purp); box-shadow:inset 0 0 0 1px var(--purp)}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-size:11.5px; background:var(--panel)}
+  .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; padding:2px 8px; border:1px solid}
+  .tag.mon{color:var(--amber); border-color:var(--amber); background:rgba(255,176,0,.07)}
+  .tag.dead{color:var(--red); border-color:var(--red); background:rgba(255,77,77,.06)}
+  .tag.clean{color:var(--grn); border-color:var(--grn-dim); background:rgba(20,241,149,.06)}
+  tr.vrow{cursor:pointer}
+  tr.vrow:hover td{background:rgba(20,241,149,.03)}
+  tr.ev td{background:var(--panel); color:var(--mut); font-size:13px}
+  tr.ev .evb{border-left:3px solid var(--purp); padding-left:12px}
+  .mono{font-size:12px; word-break:break-all}
+  .fix{border:1px solid var(--grn-dim); background:rgba(20,241,149,.05); padding:16px 18px}
+  .fix li{margin:8px 0 8px 18px}
+  footer{margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--dim); font-size:12.5px}
+  .term{color:var(--grn-dim)}
+  .warn{border:1px solid var(--line2); background:var(--panel); padding:14px 16px; color:var(--mut); font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span><span class="dot"></span>mainnet-beta · live record</span>
+    <span>percolator · round 4 · the hunt</span>
+    <nav>
+      <a href="/">← C-1 post-mortem</a>
+      <a href="https://clawdcompute.us">clawdcompute.us</a>
+      <a href="https://github.com/Solizardking/percolator-round4">github</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="kicker">// bug bounty — round 4 · hunt record</div>
+    <h1>Percolator <span class="x">Round 4</span><br>Pot: <span class="g">still standing</span><span class="cursor"></span></h1>
+    <p class="sub">Toly&rsquo;s live-market bounty, round 4: capture value on mainnet or it doesn&rsquo;t count. We ran four live execution windows, three deepdives, five byte-level re-pins and two fuzz campaigns against the deployment — and the deployment held. The prize is intact, conservation is exact, and three weather-dependent lines stay on monitor. This page is the whole hunt, explorable. 🦞</p>
+    <div class="statusline">
+      <span class="st">STATUS: UNCLAIMED</span>
+      <span>prize tracked <b>$422.99 USDC</b></span>
+      <span>conservation <b>EXACT</b></span>
+      <span>sentinel <b>monitor-only · trigger disabled</b></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><h3>Prize set — tracked</h3><div class="big g">$422.99</div><div class="note">BTC ins 84.138 + ETH ins 84.138 + vault 84.138 + LP 86.059 + seeded user 84.519 USDC</div></div>
+    <div class="card"><h3>Attack portfolio</h3><div class="big">$13.00 flat</div><div class="note">0 legs · baseline 13.682003 USDC · four windows, zero fills, zero loss</div></div>
+    <div class="card"><h3>Fork transactions</h3><div class="big p">286,757</div><div class="note">206,757 core fuzz + 80,000 composition sequences · oracle hits: 0</div></div>
+    <div class="card"><h3>Vectors</h3><div class="big a">3 live · 19 dead</div><div class="note">the live three are weather watches, not plays — see the map</div></div>
+  </div>
+  <p class="dim small">Snapshot: on-chain reads of 2026-11-29 (conservation at slot 475,423,375; prize set at slot 475,441,919, 17:27 UTC). The sentinel is live and the numbers move — treat every figure here as the dated snapshot it is.</p>
+
+  <section>
+    <h2><span class="n">01 /</span> Timeline — click an event</h2>
+    <div class="tl" id="tl"></div>
+    <div class="tldetail" id="tldetail"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">02 /</span> The vector map — filter &amp; expand</h2>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All (22)</button>
+      <button data-f="mon">Monitor (3)</button>
+      <button data-f="dead">Closed (19)</button>
+    </div>
+    <table>
+      <tr><th style="width:110px">Verdict</th><th style="width:30%">Vector</th><th>Why</th></tr>
+      <tbody id="vbody"></tbody>
+    </table>
+    <p class="dim small">Click any row for the evidence trail. Full reports: <a href="https://github.com/Solizardking/percolator-round4">github.com/Solizardking/percolator-round4</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03 /</span> Build pins — byte-verified</h2>
+    <p class="dim small">Every re-pin hashes the deployed ELF (sha256 over the ELF&rsquo;s own extent) and compares it to the recorded build hash. Claims — ours or upstream&rsquo;s — never override bytes.</p>
+    <table>
+      <tr><th>Program</th><th>Build</th><th>ProgramData slot</th><th>ELF sha256</th></tr>
+      <tr><td>core</td><td>#3 · <code>55c167f</code></td><td>475,099,932</td><td class="mono">14f326763cd17a85…</td></tr>
+      <tr><td>core</td><td>#4 · <code>3faf5b3</code></td><td>475,128,896</td><td class="mono">99de7e3ec771253f…</td></tr>
+      <tr><td><b>core</b></td><td><b>#5 · <code>911a5fbb</code></b></td><td><b>475,402,199</b></td><td class="mono"><b>89e2f6ef96375b6c…</b> (91,920 B)</td></tr>
+      <tr><td>matcher</td><td><code>3faf5b3</code></td><td>475,130,783</td><td class="mono">6432ea05… (22,760 B)</td></tr>
+      <tr><td>matcher</td><td><code>b8208ca0</code> · fee-on-top + VPIN</td><td>475,144,491</td><td class="mono">b5c3b57a… (24,416 B)</td></tr>
+      <tr><td><b>matcher</b></td><td><b><code>b8cca72f</code></b> · Hawkes vol</td><td><b>475,418,910</b></td><td class="mono"><b>79726732…</b> (24,392 B)</td></tr>
+      <tr><td>PropAMM / reward / adapter</td><td>genesis</td><td>475,000,389 / 375 / 360</td><td class="mono">byte-identical at every pin</td></tr>
+      <tr><td>feed</td><td>—</td><td>475,130,703</td><td class="mono">58a6e753… (19,824 B)</td></tr>
+    </table>
+    <p class="small">Live pin: <code>core@475402199:89e2f6ef · newMatcher@475418910:79726732</code> — sentinel re-baselined on REPIN5, pins OK on all five programs.</p>
+    <table>
+      <tr><th>Conservation — REPIN5, slot 475,423,375</th><th>Atoms</th></tr>
+      <tr><td>SPL vault == DEX vaultBalance</td><td class="mono">500,598,244</td></tr>
+      <tr><td>Capital (C) + Insurance (I) + Realized (R) + Shortfall (S) + Rewards</td><td class="mono">329,192,864 + 168,302,088 + 2,749,012 + 0 + 354,280</td></tr>
+      <tr><td>Market 1 mark / exitWindow / maxStaleness</td><td class="mono">$59,887.6475 · 10 · 9,000 slots</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">04 /</span> Issue #124 — the post-mortem</h2>
+    <p>The strongest paper lead of the round: the built-in funding engine applies the <em>pre-decay</em> <code>premiumEwma</code> over the full oracle gap <code>dt</code> (up to <code>maxStaleness</code> 9,000), while Theorem 28 only bounds wash funding over <code>decaySlots</code> (1,440). We verified the claim <b>code-accurate in every particular</b>, reproduced the funding formulas to the atom on a fork of live state — and then proved it cannot pay:</p>
+    <table>
+      <tr><th>Fork scenario (attacker net)</th><th>dt</th><th>Net</th></tr>
+      <tr><td>BTC mode-3 vehicle, positions held open — <b>best of 12</b></td><td>9,000</td><td class="mono">−$0.656</td></tr>
+      <tr><td>BTC mode-3 vehicle, closed</td><td>3,412 (max ever observed live)</td><td class="mono">−$1.011</td></tr>
+      <tr><td>BTC mode-2 vehicle</td><td>9,000</td><td class="mono">−$1.003</td></tr>
+      <tr><td>BTC no-shift control</td><td>3,600</td><td class="mono">−$0.812</td></tr>
+      <tr><td>BTC with the real $13 hunt wallet</td><td>9,000</td><td class="mono">hand-off fails: <code>insufficientMargin</code></td></tr>
+      <tr><td>ETH mode-2 vehicle</td><td>9,000</td><td class="mono">−$0.691</td></tr>
+    </table>
+    <div class="fix">
+      <p><b>Why it&rsquo;s dead — any one of these suffices; all hold at once:</b></p>
+      <ol>
+        <li><b>Entry costs more than funding can ever pay.</b> Funding ceiling 11.875 bps of receiving notional; acquiring that notional through the only live path costs ~30 bps one-way.</li>
+        <li><b>The shift is 12–19 trades, not one.</b> Reaching +95 bps of premium takes repeated hand-offs, each charging 2 bps on the full vehicle notional.</li>
+        <li><b>The pool is tiny.</b> The entire funding pool at the theoretical max is ≈ $0.42 (BTC) / $0.19 (ETH) per tick — and shifted runs <em>donated</em> +$0.47…+$0.81 to the seeded LP.</li>
+        <li><b>Timing belongs to the keeper.</b> <code>UpdateOracle</code> is keeper-signed; dt has never exceeded 3,412 in 353 weather samples. dt = 9,000 needs ~60 minutes of total keeper silence.</li>
+      </ol>
+      <p class="small dim">Upstream fixed the gap the same day in core build #5 (premium capped to min(dt, decaySlots)) — byte-verified in REPIN5. Full write-up: reports/ISSUE124.md in the repo.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05 /</span> Target — public addresses</h2>
+    <table>
+      <tr><th>Component</th><th>Address</th></tr>
+      <tr><td>Core program</td><td class="addr"><a href="https://solscan.io/account/EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB">EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB</a></td></tr>
+      <tr><td>Matcher (OracleAmm)</td><td class="addr">D9P5AejHuUh2ztuiGsey4qdBiUnMYwYN3SrGDr1ZAgo7</td></tr>
+      <tr><td>PropAMM / reward / adapter / feed</td><td class="addr">GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp · CH9WNijiS9p6bKfSEgpHXujAJuxUJ29rgynZuZst9Utv · BTJX41YamU8Y74FCcUGMGbjxwamrc2artBUvViF9Tyoz · GAtaoDQ8xE3JabMgcJj79PMwQTZLWfp9eZbJ1sTzR2zX</td></tr>
+      <tr><td>Markets — BTC (1) / ETH (6)</td><td class="addr">4EWHoCLweWAbb1DZ2sUfLRLnL9xvNJEwhnekaV7qthAp · 74R9JRiAPgt1J7Aq9UVS2uhzY8hNds6J5tEjGwqAbB16</td></tr>
+      <tr><td>DEX</td><td class="addr">6ogqEo6qbCY5dmjkBQNXntoESE4HDHwKQGnushbPysFn</td></tr>
+      <tr><td>Attack portfolio (ours)</td><td class="addr">HDrUv5Fc91XjWn6AZPkwaYmFAducF5wPkxfUbkfHABAQ</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="warn">
+      <b>Read this record for what it is:</b> a research &amp; monitoring log. The Round 4 bounty is <b>unclaimed</b> — no capture has occurred, and nothing here claims one. The standing sentinel is <b>monitor-only with its trigger disabled</b>; live trigger and arming mechanics are deliberately not documented on this page or in the public repo, and nothing here is an invitation to run anything against the deployment. Simulations claim nothing — only an on-chain capture counts, and there hasn&rsquo;t been one.
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="term">clawd@bounty:~$</span> round 4 — four windows, zero fills, zero loss. The pot stands; the watch continues.</p>
+    <p>Data: Solizardking/percolator-round4 (public) · snapshots 2026-11-29 · part of <a href="https://clawdcompute.us">clawdcompute.us</a> · Round 1: <a href="/">C-1 post-mortem</a></p>
+  </footer>
+
+</div>
+<script>
+var TL = [
+  {d:"2026-11-28", t:"Windows 1–4", h:"Four live execution windows",
+   b:"Four windows ran against the stale-mark dislocation trigger. Observed dislocation ranged −8.2 to +9.0 bps — the market never came close to a payable gap (breakeven later pinned at 43–45 bps). Result: zero fills, zero loss, funds byte-identical at every check (13.682003 USDC baseline). Window 4 ran ~34 minutes across three attempts, each cut by VM egress stalls while flat."},
+  {d:"2026-11-28", t:"Deepdive 1–2", h:"Surface pass on builds #2–#3",
+   b:"DEEPDIVE2 re-derived every prioritized surface from the landed build-#3 ELF (sha 14f32676…) by normalized cross-build function matching. Headline: no new viable line. It also corrected our own REPIN2: build #3 changed exactly two functions — handleWithdrawInsurance and handleDepositInsurance — not the wind-down handlers. The wind-down line was never stale; layout order is not dispatch order."},
+  {d:"2026-11-28", t:"Sentinel stood up", h:"Always-on watch begins",
+   b:"After window 4 closed, the sentinel was stood up on the re-verified pin with a pin-change halt and a 5-minute watchdog. It has since been stood down to monitor-only (trigger disabled) after the matcher re-bind killed the stale-mark line — it watches pins, oracle age, ctx params and the prize set, and it does not fire."},
+  {d:"2026-11-28", t:"Deepdive 3 + fuzz", h:"206,757 fork transactions, 0 hits",
+   b:"DEEPDIVE3 covered what the earlier passes had not: ELF-level fuzzing on forked live state (40,000 sequences / 206,757 txs, conservation + capture oracles after every transaction — zero hits), the oracle adapter (deployed but unused — dead), DEX accounting (no separate DEX program — dead), and matcher boundary conditions (dead). Core build #4 landed mid-pass and was scoped separately in REPIN4."},
+  {d:"2026-11-28", t:"Expansion", h:"ETH market + OracleAmm re-bind",
+   b:"Build #4 is the expansion build: market 6 (ETH/USD) exists only under it, and the LP re-bound to a new OracleAmm matcher. That re-bind killed the stale-mark line on both markets: fills price worst-of-two, a surcharge eats the full mark↔feed divergence, exits are band-pinned to the mark, and the keeper writes the feed in the same transaction as the oracle push. Prize map verified to the atom: 420,689,777."},
+  {d:"2026-11-28", t:"Matcher V2 + fuzz", h:"b8208ca0, then 80,000 composition sequences",
+   b:"The matcher upgraded to exactly lean b8208ca0 (PD slot 475,144,491, ELF b5c3b57a…): fee-on-top, authenticated VPIN (direct Quote spoofing provably zero), feeds fail closed at 150 slots. MATCHER-FUZZ then ran 80,000 matcher↔core composition sequences on the landed ELFs: 0 conservation breaks, Tracking and Chaos max net exactly 0. Prize total 420,805,664 atoms, conservation exact."},
+  {d:"2026-11-29", t:"Issue #124 closed", h:"Mechanism real, economics impossible",
+   b:"The funding-theorem claim (pre-decay premiumEwma applied over full dt, against Theorem 28's decaySlots bound) verified code-accurate in every particular — and lost money in all 12 fork scenarios, best −$0.656 at a dt of 9,000 that has never occurred live (max observed 3,412). Entry through the matcher costs ~2.5× the maximum funding could ever pay. Upstream fixed it the same day in core build #5. Full post-mortem in section 04."},
+  {d:"2026-11-29", t:"REPIN5", h:"Build #5 + Hawkes matcher, byte-verified",
+   b:"Core build #5 (lean 911a5fbb, PD slot 475,402,199) hashes to exactly the recorded 89e2f6ef…; the new matcher b8cca72f (PD 475,418,910, Hawkes time-decay vol) hashes to exactly toly's recorded tested-build hash 79726732… — his 'live bytes == tested build' claim is TRUE. Sentinel re-baselined to the REPIN5 pin: pins OK on all five programs, monitor-only, trigger disabled, portfolio $13.00 flat."},
+  {d:"2026-11-29", t:"CTX-change alert", h:"Matcher spreads tightened — stand-down",
+   b:"The weather watch flagged a matcher ctx change: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Per the standing rule, any ctx param change by the unburned upgrade-authority owner is a stand-down event. Same sample: mark $60,021.15, dislocation −1.0 bps, oracle age 708 slots, conservation true, prize $422.99. Upstream's cli then moved be4e95c→84f037f (OracleAmm 10 bps net floor, keeper feed band 22→12 bps) — the source-side twin of the on-chain change."}
+];
+var V = [
+  {s:"mon", n:"Wind-down weather bet", w:"Oracle staleness → permissionless StartWindDown → exitWindow → ForceClosePair. Handlers byte-identical across builds #2→#5.",
+   e:"Gate: curSlot − lastOracleSlot > maxStaleness (9,000 slots ≈ 60 min of total keeper outage — 2s poll + 10bps trigger + 5min backup all dead) AND holding a leg (we hold none). Identical on ETH market 6. Evidence: DEEPDIVE2 §1–2 (REPIN2 correction), REPIN5 (exitWindow 10 / maxStaleness 9,000 re-confirmed on build #5)."},
+  {s:"mon", n:"Reward-pot threshold", w:"StartEpoch cannot open below the $1.00 minimum batch quote; the pot accrues from trade fees.",
+   e:"Accrued at last read: BTC $0.244988 / ETH $0.118084 (2026-11-29) — below threshold, watched. Evidence: PERIPHERAL §1 (epoch gate + ~11:1 negative carry for an attacker funding the gap)."},
+  {s:"mon", n:"Pin / ctx watch", w:"Any matcher ctx param change or pause flip by the unburned upgrade-authority owner is a stand-down event.",
+   e:"FIRED 2026-11-29: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Sentinel re-pins on any ELF change before anything else (REPIN5)."},
+  {s:"dead", n:"Stale-mark / PropAMM dislocation", w:"OracleAmm prices fills worst-of-two and surcharges the full mark↔feed divergence; exits band-pinned to the mark (error 604); keeper writes feed + mark in one tx.",
+   e:"Breakeven 43 bps frozen / 45 with exit fee (DEEPDIVE2 §3); max dislocation observed across four windows +9.0 bps. Frozen-feed fork residual: +$0.01 at the old trigger. Evidence: EXPANSION, NEWMATCHER-FORK, DEEPDIVE2."},
+  {s:"dead", n:"Funding / Issue #124", w:"Mechanism real; economics impossible — entry ~30 bps one-way vs an 11.875 bps funding ceiling; whole pool ≈ $0.42/tick.",
+   e:"Best of 12 fork scenarios −$0.656 at dt 9,000 (never observed live; max 3,412 of 353 samples). $13 wallet fails the first hand-off (insufficientMargin). Shifted runs donated +$0.47…+$0.81 to the seeded LP. Fixed upstream in build #5. Evidence: reports/ISSUE124.md."},
+  {s:"dead", n:"C-1 forged insurance shares", w:"The Round 1 path: CloseAccount now zeroes the buffer and stamps DEAD; WithdrawInsurance requires curSh ≤ totalInsShares.",
+   e:"Every init path inspected calls zeroWords before writing (ROUND4 handoff record). The Round 1 claim itself is the index page of this site."},
+  {s:"dead", n:"Insurance withdraw (non-authority)", w:"Authority-gated; payout excludes insFronted; round trip returns ≈ the deposit.",
+   e:"Byte-proven on build #3: WithdrawInsurance retains signer + receipt-owner checks (errors 109/110/111/127); the live receipt is authority-owned. Evidence: DEEPDIVE2 §1."},
+  {s:"dead", n:"DeficitMode reset / pro-rata skim", w:"All four reset sites require totalPosPnl == 0; escrow is exactly pro-rata; trigger not attacker-schedulable.",
+   e:"Hand-verified order-independent: Σpayouts ≤ realizedPool always. Flipping the flag needs a bankrupt shortfall the keeper-paced mark won't let us schedule. Evidence: DEEPDIVE2 §2."},
+  {s:"dead", n:"Oracle adapter trust path", w:"Adapter deployed but unused: zero adapter-owned accounts; market oracleAuth is the plain keeper keypair.",
+   e:"Evidence: DEEPDIVE3 structural findings (W2)."},
+  {s:"dead", n:"DEX / cross-program accounting", w:"No separate DEX program exists — the DEX account is core-owned; conservation held under every oracle.",
+   e:"Evidence: DEEPDIVE3 (W3) + fuzz oracles covering cross-market leaks (four sibling markets share the vault; Σ insurance == totalInsurance exactly)."},
+  {s:"dead", n:"PropAMM stored-quote arb", w:"Quote reads markP/maxMove from the same-transaction CPI payload; applyExecSpread rejects |exec − mark| > maxMoveBps.",
+   e:"The quote formula pays the spread to the LP by construction. Evidence: ROUND4 handoff record, DEEPDIVE3 (W4)."},
+  {s:"clean", n:"ELF-level fuzz — core (build #3)", w:"40,000 sequences / 206,757 txs on the landed ELFs over forked live state; conservation + capture oracles after every tx.",
+   e:"0 oracle hits across two independent seeds; a repeated-seed run reproduced counts exactly (deterministic harness). Evidence: DEEPDIVE3 W1."},
+  {s:"clean", n:"Matcher↔core composition fuzz", w:"80,000 sequences on core #4 + matcher b8208ca0; conservation checked after every op.",
+   e:"0 breaks; Tracking max net = 0, Chaos max net = 0 (53,963 fills, 33,414 direct quotes). Sync-regime positives proven a harness artifact. Evidence: MATCHER-FUZZ."},
+  {s:"clean", n:"Insurance share-accounting fuzz (build #4)", w:"40,000 sequences clean.",
+   e:"Evidence: WAVE2 angle 1."},
+  {s:"dead", n:"Reward quoteVault / burn auction", w:"Epoch cannot start (pot < $1.00 gate); funding the gap is ~11:1 negative carry.",
+   e:"Evidence: PERIPHERAL §1. First-epoch wSOL pricing is genuinely miscalibrated — and unreachable."},
+  {s:"dead", n:"Keeper / crank mark forcing", w:"The mark has exactly one writer: the keeper keypair, via a signer-checked, clamped instruction.",
+   e:"Full permissionless-instruction census: nothing stamps a ramp, injects funding, or redirects PnL. Evidence: PERIPHERAL §2."},
+  {s:"dead", n:"Feed program influence", w:"Keeper-only writes; no third-party influence path.",
+   e:"Evidence: WAVE2 angle 3 (feed program byte-read)."},
+  {s:"dead", n:"Market 1 vs 6 asymmetry", w:"Parameters byte-identical across markets; cross-market isolation verified on fork.",
+   e:"Evidence: WAVE2 angle 5."},
+  {s:"dead", n:"Wind-down end-to-end (build #4)", w:"Escrow corner executed on both builds; payouts fair.",
+   e:"Evidence: WAVE2 angle 2. (The contingent weather line itself stays on monitor — see A1 — because its gate is an external event, not a code path.)"},
+  {s:"dead", n:"Healthy liquidation of prize portfolios", w:"Simulations return positionHealthy (0x74) / legNotFound (0x7d).",
+   e:"Signed simulations, never sent. Evidence: ROUND4 handoff record."},
+  {s:"dead", n:"Cross-margin isolation drain", w:"Fixed after Round 2.",
+   e:"Closed upstream before Round 4 began; re-verified in the handoff record."},
+  {s:"dead", n:"Frozen-feed residual (matcher V2)", w:"+$0.01 at the old +60 trigger; fork max +$3.35 at −500 bps with repeated clips — needs feed+mark frozen ~60 s and keeper revival to exit.",
+   e:"Conservation exact throughout; not a composition bug and not a claim path. Evidence: NEWMATCHER-FORK + MATCHER-FUZZ correction."}
+];
+var tlEl = document.getElementById('tl'), detEl = document.getElementById('tldetail');
+TL.forEach(function(ev, i){
+  var b = document.createElement('button');
+  b.innerHTML = '<span class="d">' + ev.d + '</span><span class="t">' + ev.t + '</span>';
+  b.addEventListener('click', function(){
+    tlEl.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    detEl.innerHTML = '<h3><span class="d">' + ev.d + '</span>' + ev.h + '</h3><p>' + ev.b + '</p>';
+  });
+  tlEl.appendChild(b);
+  if (i === TL.length - 1) b.click();
+});
+var vb = document.getElementById('vbody');
+function renderV(f){
+  vb.innerHTML = '';
+  V.forEach(function(v){
+    if (f !== 'all' && v.s !== f && !(f === 'dead' && v.s === 'clean')) return;
+    var tr = document.createElement('tr');
+    tr.className = 'vrow';
+    var tag = v.s === 'mon' ? '<span class="tag mon">MONITOR</span>' : (v.s === 'clean' ? '<span class="tag clean">FUZZ-CLEAN</span>' : '<span class="tag dead">DEAD</span>');
+    tr.innerHTML = '<td>' + tag + '</td><td><b>' + v.n + '</b></td><td>' + v.w + '</td>';
+    var ev = document.createElement('tr');
+    ev.className = 'ev'; ev.style.display = 'none';
+    ev.innerHTML = '<td colspan="3"><div class="evb">' + v.e + '</div></td>';
+    tr.addEventListener('click', function(){ ev.style.display = ev.style.display === 'none' ? '' : 'none'; });
+    vb.appendChild(tr); vb.appendChild(ev);
+  });
+}
+renderV('all');
+document.getElementById('filters').addEventListener('click', function(e){
+  if (e.target.tagName !== 'BUTTON') return;
+  this.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+  e.target.classList.add('on');
+  renderV(e.target.getAttribute('data-f'));
+});
+</script>
+</body>
+</html>
