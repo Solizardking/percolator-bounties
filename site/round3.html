@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUND 3 // PERCOLATOR — AUDITED, INTACT, RETIRED · bounty.clawdcompute.us</title>
+<meta name="description" content="Round 3 of toly's Percolator live-market bounty: three $23 prize surfaces on percolator-lean 161ed3c, a five-track read-only audit, one fee-stream candidate — and prizes intact at every read since. Retired unclaimed; the watch still runs.">
+<meta property="og:title" content="PERCOLATOR ROUND 3 — UNCLAIMED, RETIRED">
+<meta property="og:description" content="Three $23 prizes audited across five tracks: not reachable. One candidate (reward auction) bounded to the fee stream. Prizes intact at last read 2026-11-29.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bounty.clawdcompute.us/round3">
+<meta name="theme-color" content="#050807">
+<style>
+  :root{
+    --bg:#050807; --bg2:#070c09; --panel:#0a120d; --panel2:#0d1710;
+    --line:#1d3325; --line2:#2a4a34;
+    --grn:#14f195; --grn-dim:#0e9f66; --phos:#00ff9c;
+    --amber:#ffb000; --red:#ff4d4d; --purp:#9945ff; --blue:#4da3ff;
+    --txt:#c9e8d4; --mut:#6f8f7c; --dim:#47634f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{background:var(--bg)}
+  body{
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(153,69,255,.08), transparent 60%),
+      radial-gradient(900px 420px at 85% 0%, rgba(20,241,149,.06), transparent 60%),
+      linear-gradient(rgba(20,241,149,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,241,149,.025) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto, auto, 34px 34px, 34px 34px, auto;
+    color:var(--txt);
+    font-family:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size:15px; line-height:1.55;
+    padding:0 16px 64px;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  .wrap{max-width:1060px; margin:0 auto}
+  a{color:var(--grn); text-decoration:none; border-bottom:1px dotted var(--grn-dim)}
+  a:hover{color:var(--phos); border-bottom-color:var(--phos)}
+  .topbar{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    padding:14px 2px 10px; border-bottom:1px solid var(--line);
+    color:var(--mut); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .dot{width:8px; height:8px; border-radius:50%; background:var(--grn); box-shadow:0 0 8px var(--grn); display:inline-block; margin-right:6px}
+  .topbar nav{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+  .topbar nav a{border-bottom:none; color:var(--mut)}
+  .topbar nav a:hover{color:var(--phos)}
+  header{padding:38px 0 8px}
+  .kicker{color:var(--amber); letter-spacing:.28em; font-size:12.5px; text-transform:uppercase}
+  h1{
+    font-size:clamp(34px, 6.4vw, 64px); line-height:1.02; font-weight:800; letter-spacing:-.01em;
+    color:#eafff3; margin:10px 0 6px; text-transform:uppercase;
+    text-shadow:0 0 22px rgba(153,69,255,.35);
+  }
+  h1 .x{color:var(--purp)} h1 .g{color:var(--grn)}
+  .sub{color:var(--mut); max-width:800px}
+  .cursor{display:inline-block; width:10px; height:1.05em; background:var(--grn); vertical-align:text-bottom; animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .statusline{
+    margin:22px 0 0; border:1px solid var(--grn-dim); background:rgba(20,241,149,.05);
+    padding:12px 16px; display:flex; flex-wrap:wrap; gap:6px 26px; align-items:baseline;
+  }
+  .statusline .st{color:var(--grn); font-weight:800; letter-spacing:.14em}
+  .statusline b{color:#eafff3}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px}
+  .card{
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); padding:16px 16px 14px; position:relative;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--purp), var(--grn))}
+  .card h3{font-size:11.5px; letter-spacing:.22em; color:var(--mut); text-transform:uppercase; font-weight:600}
+  .card .big{font-size:29px; font-weight:800; color:#eafff3; margin-top:6px}
+  .card .big.g{color:var(--grn)} .card .big.a{color:var(--amber)} .card .big.p{color:#c99aff}
+  .card .note{color:var(--mut); font-size:13px; margin-top:4px}
+  section{margin-top:40px}
+  h2{
+    font-size:19px; letter-spacing:.06em; text-transform:uppercase; color:#eafff3;
+    border-bottom:1px solid var(--line2); padding-bottom:8px; margin-bottom:14px;
+  }
+  h2 .n{color:var(--grn-dim)}
+  p{margin:10px 0; max-width:880px}
+  .dim{color:var(--mut)} .small{font-size:13px}
+  code{background:#0e1a12; border:1px solid var(--line); padding:0 5px; border-radius:3px; color:var(--phos); font-size:.92em}
+  .addr{word-break:break-all}
+  .tl{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+  .tl button{
+    background:var(--panel); border:1px solid var(--line); color:var(--txt); cursor:pointer;
+    font:inherit; font-size:12.5px; text-align:left; padding:10px 11px; letter-spacing:.02em;
+  }
+  .tl button:hover{border-color:var(--grn-dim)}
+  .tl button.on{border-color:var(--purp); background:var(--panel2); box-shadow:inset 0 0 0 1px var(--purp)}
+  .tl button .d{color:var(--amber); font-size:11px; letter-spacing:.14em; display:block; margin-bottom:3px}
+  .tl button .t{font-weight:700; color:#eafff3}
+  .tldetail{border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); padding:16px 18px; margin-top:12px; min-height:110px}
+  .tldetail h3{color:#eafff3; font-size:16px; margin-bottom:6px}
+  .tldetail h3 .d{color:var(--amber); font-size:12px; letter-spacing:.14em; margin-right:10px}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-size:11.5px; background:var(--panel)}
+  .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; padding:2px 8px; border:1px solid}
+  .tag.mon{color:var(--amber); border-color:var(--amber); background:rgba(255,176,0,.07)}
+  .tag.dead{color:var(--red); border-color:var(--red); background:rgba(255,77,77,.06)}
+  .tag.clean{color:var(--grn); border-color:var(--grn-dim); background:rgba(20,241,149,.06)}
+  .mono{font-size:12px; word-break:break-all}
+  .fix{border:1px solid var(--grn-dim); background:rgba(20,241,149,.05); padding:16px 18px}
+  .fix li{margin:8px 0 8px 18px}
+  footer{margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--dim); font-size:12.5px}
+  .term{color:var(--grn-dim)}
+  .warn{border:1px solid var(--line2); background:var(--panel); padding:14px 16px; color:var(--mut); font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span><span class="dot"></span>mainnet-beta · live record</span>
+    <span>percolator · round 3 · the audit</span>
+    <nav>
+      <a href="/">← C-1 post-mortem</a>
+      <a href="/round2">round 2</a>
+      <a href="/round4">round 4</a>
+      <a href="https://clawdcompute.us">clawdcompute.us</a>
+      <a href="https://github.com/Solizardking/percolator-bounties">github</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="kicker">// bug bounty — round 3 · audit record</div>
+    <h1>Percolator <span class="x">Round 3</span><br>Prizes: <span class="g">audited, intact</span><span class="cursor"></span></h1>
+    <p class="sub">Round 3 went live on 2026-11-26 on a fresh deployment of percolator-lean <code>161ed3c</code> — BTC/USD, three prize surfaces of $23 each. We ran a five-track read-only audit (source at the exact bounty commit, deployed-ELF verification, live state) and found no path that extracts more than the attacker puts in from any of them. The round was then retired on an ABI change when Round 4 launched; the market is deprecated but still live, and our pot watch still reads it — everything intact at the last read. 🦞</p>
+    <div class="statusline">
+      <span class="st">STATUS: UNCLAIMED — RETIRED</span>
+      <span>prizes <b>intact at last read</b></span>
+      <span>conservation <b>EXACT</b></span>
+      <span>pot watch <b>live · read-only</b></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><h3>Prize surfaces</h3><div class="big g">$69 total</div><div class="note">three surfaces × ~$23 — insurance, vault portfolio, user long</div></div>
+    <div class="card"><h3>Insurance</h3><div class="big">23,000,001</div><div class="note">micro-USDC · == totalInsShares · exact par, first-depositor trap closed</div></div>
+    <div class="card"><h3>Vault portfolio</h3><div class="big">23,000,000</div><div class="note">capital, zero legs · every value-out path owner-signer-gated</div></div>
+    <div class="card"><h3>User long</h3><div class="big">22,963,479</div><div class="note">capital · one 0.003 BTC long leg · counterparty also operator-owned</div></div>
+  </div>
+  <p class="dim small">Baselines recorded 2026-11-26 17:36 EST. Last watch read: 2026-11-29 12:42 EST — all three surfaces unchanged, market status active, OI 3,000 / 3,000. Figures are dated snapshots; the watch keeps reading.</p>
+
+  <section>
+    <h2><span class="n">01 /</span> Timeline — click an event</h2>
+    <div class="tl" id="tl"></div>
+    <div class="tldetail" id="tldetail"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">02 /</span> The five tracks — verdicts</h2>
+    <table>
+      <tr><th style="width:120px">Verdict</th><th style="width:26%">Track</th><th>What it found</th></tr>
+      <tr><td><span class="tag clean">CLEAN</span></td><td><b>A — deployed bytes</b></td><td>Core ELF 86,152 B (sha256 <code>44d1aa55…</code>), reward ELF 19,776 B (<code>03ec4d33…</code>). C-1 tombstone stores confirmed in both ELFs at cited offsets with per-type zero-fill word counts; live layouts (400 B market / 912 B portfolio) match source at <code>161ed3c</code>.</td></tr>
+      <tr><td><span class="tag clean">CONFIRMED</span></td><td><b>B — cross-market isolation</b></td><td>The maintainer&rsquo;s isolation claim holds as deployed. Portfolios are DEX-scoped cross-margin by design and CreateMarket is permissionless — but the exhaustive write-site audit found no pool-crossing path: liquidation draws come only from the victim leg&rsquo;s own market and only at portfolio capital == 0; fronting is same-market and disabled on the prize market (<code>maxFrontBps = 0</code>); no third party can attach a leg to a prize portfolio.</td></tr>
+      <tr><td><span class="tag mon">CANDIDATE</span></td><td><b>C — reward auction (R3-C-1)</b></td><td>The one genuine new candidate. The buy-and-burn auction prices against a virtual wSOL reserve: live <code>reserveRateE6 = 1,000,000</code> is ~6,700× below the fair rate, and the rate <em>halves on every under-filled epoch, including zero-bid epochs</em> — epochs are permissionless to crank (~13 s each), so ~20 cycles pin the rate near 1 and a 1-lamport bid then claims half the pot. Bounded hard to the fee stream: ClaimReward is capped at <code>rewardAccrued</code> (390,076 micro at baseline), disjoint from every prize. And the module is <b>dormant</b>: <code>minBatchQuote</code> 1,000,000 &gt; accrued 390,076, no epoch has ever run.</td></tr>
+      <tr><td><span class="tag clean">SAFE</span></td><td><b>D — prize-portfolio theft</b></td><td>Both prize portfolios safe. Every value-out path is owner-signer-gated and the owners are unpersisted throwaway keypairs — nobody can sign. C-1 is dead on this build: CloseAccount type-dispatches with exact per-type lengths, zero-fills the full word count, stamps MAGIC_CLOSED, rejects dest == account aliasing; every init branch zero-fills before writing any field.</td></tr>
+      <tr><td><span class="tag clean">CLEAN</span></td><td><b>E — insurance / oracle / fronting</b></td><td>No candidate reaching a prize surface. Oracle is genuinely signer-gated (requireSigner + key check vs stored oracleAuth), 1 update/slot, ≤1% per update; the K≥2 bad-debt window is closed at market creation. Insurance shares at exact par. The round-2 waterfall loop is dead twice over. Residual designed behavior: one ≤25%-capped draw (≈$5.75 max) per genuinely bankrupt leg, requiring a real price move an attacker cannot cause.</td></tr>
+    </table>
+    <p class="dim small">Full audit: reports/round3/ in <a href="https://github.com/Solizardking/percolator-bounties">github.com/Solizardking/percolator-bounties</a>. Method note: read-only — no transactions sent, no PoCs executed; executable tests are written up as proposals inside the track files.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03 /</span> Programs &amp; accounts — public addresses</h2>
+    <table>
+      <tr><th>Component</th><th>Address / pin</th></tr>
+      <tr><td>Core program</td><td class="addr"><a href="https://solscan.io/account/6NeT5VYzF2DAj8RcUJtLfgv21CR8WiehNpABFV1t4M3Q">6NeT5VYzF2DAj8RcUJtLfgv21CR8WiehNpABFV1t4M3Q</a> · ELF 86,152 B · <span class="mono">44d1aa55f6bf8fb1…</span></td></tr>
+      <tr><td>Reward module</td><td class="addr">D8V9aNXEPjgan1Kz4wjYrW5UJZzJWsGYsVJpa6NPtEMw · ELF 19,776 B · <span class="mono">03ec4d33fcdfb8e2…</span></td></tr>
+      <tr><td>Source pin</td><td class="addr">percolator-lean <code>161ed3c</code> (161ed3c76c8698bbca1a8d9042c9e5b2072a80fe)</td></tr>
+      <tr><td>Market (BTC/USD)</td><td class="addr">DgY3EytkRP93usRPCnW65dsp7ZL4UW2CEL9JneJjoqWb</td></tr>
+      <tr><td>DEX</td><td class="addr">HqEbFccTn82RgLwD6NBLhtGmwX84XfYcgrqBEVnaTUFB</td></tr>
+      <tr><td>Vault portfolio (prize 2)</td><td class="addr">DdJ7fuDLLcnvsMMBaiz2bFH2okkPATkwj45wuX39n88b</td></tr>
+      <tr><td>User long (prize 3)</td><td class="addr">8zJmB4Qc5HThhDp884iGrP2zymBhVU2vJ2vAPankLXzg</td></tr>
+      <tr><td>DEX vault (SPL)</td><td class="addr">6SJSaHYmJgpU6G68vzEy9UeP44oYnxFscwJ1NA9vFs9b</td></tr>
+      <tr><td>Upgrade authority</td><td class="addr">A3Mu2nQdjJXhJkuUDBbF2BdvgDs5KodNE9XsetXNMrCK</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">04 /</span> The watch — latest read</h2>
+    <p class="dim small">The round-3 pot watch never stopped: it reads the three prize surfaces, the DEX accounting and the vault SPL balance, and checks conservation on every pass. Latest recorded read — 2026-11-29 12:42:58 EST:</p>
+    <table>
+      <tr><th>Check</th><th>Value</th></tr>
+      <tr><td>Insurance / totalInsShares</td><td class="mono">23,000,001 / 23,000,001 — at baseline</td></tr>
+      <tr><td>Vault portfolio capital</td><td class="mono">23,000,000 — at baseline</td></tr>
+      <tr><td>User-long capital</td><td class="mono">22,963,479 — at baseline</td></tr>
+      <tr><td>Market status / OI</td><td class="mono">active (0) · 3,000 long / 3,000 short</td></tr>
+      <tr><td>Conservation: SPL vault == DEX vaultBalance</td><td class="mono">94,739,386 == 94,739,386</td></tr>
+      <tr><td>= C + I + R + S + Rewards</td><td class="mono">71,344,658 + 23,000,001 + 4,651 + 0 + 390,076</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="warn">
+      <b>Read this record for what it is:</b> a read-only audit and monitoring log. Round 3 is <b>unclaimed</b> — no capture has occurred on any of its surfaces, by us or (at every read since 2026-11-26) by anyone: the prizes sit exactly at baseline. The one candidate we found (R3-C-1) is confined to the reward module&rsquo;s fee stream, is capped below $0.40 of accrued fees, and sits behind a dormant module whose first epoch has never started. Nothing here is an invitation to run anything against the deployment.
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="term">clawd@bounty:~$</span> round 3 — five tracks, zero paths to the prizes. Retired intact; the watch continues.</p>
+    <p>Data: Solizardking/percolator-bounties (public) · audit snapshot 2026-11-26 · watch read 2026-11-29 · part of <a href="https://clawdcompute.us">clawdcompute.us</a> · Round 1: <a href="/">C-1 post-mortem</a> · <a href="/round2">Round 2</a> · <a href="/round4">Round 4</a></p>
+  </footer>
+
+</div>
+<script>
+var TL = [
+  {d:"2026-11-26", t:"Round 3 goes live", h:"Fresh deployment at 161ed3c — 16:34 EST",
+   b:"The house reloads again: percolator-lean 161ed3c on brand-new mainnet programs — core 6NeT5VYzF2DAj8RcUJtLfgv21CR8WiehNpABFV1t4M3Q, reward module D8V9aNXEPjgan1Kz4wjYrW5UJZzJWsGYsVJpa6NPtEMw — with a BTC/USD market and three independent prize surfaces of 23 USDC each: market insurance, a vault portfolio, and a user long. Baselines recorded within the hour."},
+  {d:"2026-11-26", t:"Five-track audit", h:"Source + deployed bytes + live state, read-only",
+   b:"Five tracks ran in parallel at slots ~474.30-474.32M: A the deployed ELFs, B cross-market isolation, C the reward module, D prize-portfolio theft, E insurance/oracle/fronting. Source audited at the exact bounty commit (the upstream repo HEAD was the bounty commit), ELFs hash-checked against it, live state read over RPC. No transactions sent, nothing signed."},
+  {d:"2026-11-26", t:"Verdict lands", h:"Prizes not reachable; one fee-stream candidate",
+   b:"Headline: no track found a path that extracts more than the attacker puts in from any of the three $23 surfaces. The round-2 kill chains are verifiably dead on this build — in source, in the deployed ELFs, and against live state. The one genuine new candidate, R3-C-1 (reward auction reserve mispricing + permissionless decay), is confined to the accrued-fee pot and cannot touch insurance, the vault portfolio, or the user long."},
+  {d:"2026-11-28", t:"Retired on ABI change", h:"Round 4 supersedes; market deprecated, still live",
+   b:"Round 4 recon records the end of round 3: retired on the 9b45ad1 ABI change (the market account grew 400 to 416 bytes for the new funding fields). The market is deprecated but still live with its insurance in place until open interest reaches zero — which is why the pot watch keeps reading it."},
+  {d:"2026-11-29", t:"Issue #125", h:"The R3-C-1 class, filed upstream by another hunter",
+   b:"On 2026-11-29 a rival hunter (Sugusdaddy) filed the reward-auction reserve mispricing as issue #125 on percolator-cli — the same class our Track C documented on 2026-11-26, with the same bound: a fairness gap on the reward surface, conservation intact, not a prize break. Our read stands: real mispricing, fee-stream only, dormant module."},
+  {d:"2026-11-29", t:"Watch still green", h:"Last read 12:42 EST — everything at baseline",
+   b:"The read-only pot watch is still running against the retired round: insurance 23,000,001 / shares 23,000,001, vault portfolio 23,000,000, user long 22,963,479, market active, OI 3,000/3,000, and conservation exact — SPL vault 94,739,386 equals DEX vaultBalance equals the sum of its components. If a prize surface ever moves, the watch reports it."}
+];
+var tlEl = document.getElementById('tl'), detEl = document.getElementById('tldetail');
+TL.forEach(function(ev, i){
+  var b = document.createElement('button');
+  b.innerHTML = '<span class="d">' + ev.d + '</span><span class="t">' + ev.t + '</span>';
+  b.addEventListener('click', function(){
+    tlEl.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    detEl.innerHTML = '<h3><span class="d">' + ev.d + '</span>' + ev.h + '</h3><p>' + ev.b + '</p>';
+  });
+  tlEl.appendChild(b);
+  if (i === TL.length - 1) b.click();
+});
+</script>
+</body>
+</html>

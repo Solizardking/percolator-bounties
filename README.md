@@ -1,26 +1,43 @@
-# Percolator Round 4 — the hunt, in public 🦞
+# Percolator Bounties — the hunts, in public 🦞
 
-The public research record of the Round 4 hunt on toly's **Percolator**
+The public research record of our hunts on toly's **Percolator**
 live-market bug bounty (Solana mainnet): break conservation or extract
 more than you put in, on-chain, or it doesn't count.
 
-**Status: UNCLAIMED.** No capture has occurred in Round 4. The prize set
-tracked at the last read (2026-11-29) is **$422.99 USDC** and intact;
-conservation has held exactly at every sample. This repo is the work:
-four execution windows, three deepdives, five re-pins, two fuzz campaigns
-(286,757 fork transactions, zero oracle hits), and one upstream issue
-(#124) investigated to a fork-proven dead end — which upstream then fixed
-in core build #5.
+## The rounds
 
-🌐 **Interactive version:** https://bounty.clawdcompute.us/round4
-(the C-1 Round 1 post-mortem lives at https://bounty.clawdcompute.us/)
+- **Round 1 — CLAIMED (ours).** The C-1 insurance account-reuse bug,
+  claimed 2026-11-25; post-mortem at https://bounty.clawdcompute.us/
+- **Round 2 — CLOSED, no claim by us.** The C-1 patch round: we audited
+  the patch in the deployed ELFs and it held. The pot drew down
+  70 → 30.92 USDC through the market's own bad-debt waterfall; the
+  maintainer deprecated the market. → [`reports/ROUND2.md`](reports/ROUND2.md) ·
+  https://bounty.clawdcompute.us/round2
+- **Round 3 — RETIRED, unclaimed.** Three $23 prize surfaces on
+  percolator-lean `161ed3c`; a five-track read-only audit found no path
+  to the prizes (one fee-stream candidate, R3-C-1). Retired on the
+  `9b45ad1` ABI change; prizes intact at every read since, pot watch
+  still running. → [`reports/round3/`](reports/round3/) ·
+  https://bounty.clawdcompute.us/round3
+- **Round 4 — UNCLAIMED (the live hunt).** No capture has occurred. The
+  prize set tracked at the last read (2026-11-29) is **$422.99 USDC**
+  and intact; conservation has held exactly at every sample. The work:
+  four execution windows, three deepdives, five re-pins, two fuzz
+  campaigns (286,757 fork transactions, zero oracle hits), and one
+  upstream issue (#124) investigated to a fork-proven dead end — which
+  upstream then fixed in core build #5. → https://bounty.clawdcompute.us/round4
 
 ## What's here
 
-- [`VECTOR-MAP.md`](VECTOR-MAP.md) — the consolidated map: 3 vectors
-  alive (monitor-only), 19 dead with the one-line reason each, the
-  byte-verified build pins, and the key public addresses.
+- [`VECTOR-MAP.md`](VECTOR-MAP.md) — the Round 4 consolidated map:
+  3 vectors alive (monitor-only), 19 dead with the one-line reason
+  each, the byte-verified build pins, and the key public addresses.
 - [`reports/`](reports/) — the full reports:
+  - `ROUND2.md` — the patch-round record: targets, the C-1 patch
+    verified in the deployed ELF, track verdicts and leftovers
+  - `round3/SUMMARY.md` + `round3/track-a..e.md` — the five-track
+    Round 3 audit (deployed bytes, cross-market isolation, reward
+    module, prize-portfolio theft, insurance/oracle/fronting)
   - `DEEPDIVE2.md` — surface pass on build #3, incl. the REPIN2
     correction (build #3 changed Deposit/WithdrawInsurance only; the
     wind-down line was never stale)
@@ -36,8 +53,9 @@ in core build #5.
     and five more angles, all dead
   - `REPIN4.md`, `REPIN5.md` — byte-level re-pins for core builds #4
     and #5 and matcher `b8cca72f`
-- [`site/round4.html`](site/round4.html) — the source of the interactive
-  page served at bounty.clawdcompute.us/round4.
+- [`site/`](site/) — the sources of the interactive pages served at
+  bounty.clawdcompute.us: `round4.html` (/round4), `round3.html`
+  (/round3), `round2.html` (/round2).
 
 ## Method
 

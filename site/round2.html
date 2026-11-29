@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUND 2 // PERCOLATOR — THE PATCH ROUND · CLOSED · bounty.clawdcompute.us</title>
+<meta name="description" content="Round 2 of toly's Percolator live-market bounty: the C-1 patch, byte-verified in the deployed ELFs; our audit found the patch held. The pot drew down through the market's own bad-debt waterfall — not through us. Market deprecated, round closed, no claim by us.">
+<meta property="og:title" content="PERCOLATOR ROUND 2 — CLOSED, NO CLAIM BY US">
+<meta property="og:description" content="The patch round: C-1 dead in the deployed bytes, two leftovers as watch items, pot 70 → 30.92 USDC via the designed waterfall. Deprecated by the maintainer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bounty.clawdcompute.us/round2">
+<meta name="theme-color" content="#050807">
+<style>
+  :root{
+    --bg:#050807; --bg2:#070c09; --panel:#0a120d; --panel2:#0d1710;
+    --line:#1d3325; --line2:#2a4a34;
+    --grn:#14f195; --grn-dim:#0e9f66; --phos:#00ff9c;
+    --amber:#ffb000; --red:#ff4d4d; --purp:#9945ff; --blue:#4da3ff;
+    --txt:#c9e8d4; --mut:#6f8f7c; --dim:#47634f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{background:var(--bg)}
+  body{
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(153,69,255,.08), transparent 60%),
+      radial-gradient(900px 420px at 85% 0%, rgba(20,241,149,.06), transparent 60%),
+      linear-gradient(rgba(20,241,149,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,241,149,.025) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto, auto, 34px 34px, 34px 34px, auto;
+    color:var(--txt);
+    font-family:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size:15px; line-height:1.55;
+    padding:0 16px 64px;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  .wrap{max-width:1060px; margin:0 auto}
+  a{color:var(--grn); text-decoration:none; border-bottom:1px dotted var(--grn-dim)}
+  a:hover{color:var(--phos); border-bottom-color:var(--phos)}
+  .topbar{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    padding:14px 2px 10px; border-bottom:1px solid var(--line);
+    color:var(--mut); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .dot{width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); display:inline-block; margin-right:6px}
+  .topbar nav{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+  .topbar nav a{border-bottom:none; color:var(--mut)}
+  .topbar nav a:hover{color:var(--phos)}
+  header{padding:38px 0 8px}
+  .kicker{color:var(--amber); letter-spacing:.28em; font-size:12.5px; text-transform:uppercase}
+  h1{
+    font-size:clamp(34px, 6.4vw, 64px); line-height:1.02; font-weight:800; letter-spacing:-.01em;
+    color:#eafff3; margin:10px 0 6px; text-transform:uppercase;
+    text-shadow:0 0 22px rgba(153,69,255,.35);
+  }
+  h1 .x{color:var(--purp)} h1 .g{color:var(--grn)}
+  .sub{color:var(--mut); max-width:800px}
+  .cursor{display:inline-block; width:10px; height:1.05em; background:var(--grn); vertical-align:text-bottom; animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .statusline{
+    margin:22px 0 0; border:1px solid var(--line2); background:rgba(20,241,149,.04);
+    padding:12px 16px; display:flex; flex-wrap:wrap; gap:6px 26px; align-items:baseline;
+  }
+  .statusline .st{color:var(--txt); font-weight:800; letter-spacing:.14em}
+  .statusline b{color:#eafff3}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px}
+  .card{
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); padding:16px 16px 14px; position:relative;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--purp), var(--grn))}
+  .card h3{font-size:11.5px; letter-spacing:.22em; color:var(--mut); text-transform:uppercase; font-weight:600}
+  .card .big{font-size:29px; font-weight:800; color:#eafff3; margin-top:6px}
+  .card .big.g{color:var(--grn)} .card .big.a{color:var(--amber)} .card .big.p{color:#c99aff}
+  .card .note{color:var(--mut); font-size:13px; margin-top:4px}
+  section{margin-top:40px}
+  h2{
+    font-size:19px; letter-spacing:.06em; text-transform:uppercase; color:#eafff3;
+    border-bottom:1px solid var(--line2); padding-bottom:8px; margin-bottom:14px;
+  }
+  h2 .n{color:var(--grn-dim)}
+  p{margin:10px 0; max-width:880px}
+  .dim{color:var(--mut)} .small{font-size:13px}
+  code{background:#0e1a12; border:1px solid var(--line); padding:0 5px; border-radius:3px; color:var(--phos); font-size:.92em}
+  .addr{word-break:break-all}
+  .tl{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+  .tl button{
+    background:var(--panel); border:1px solid var(--line); color:var(--txt); cursor:pointer;
+    font:inherit; font-size:12.5px; text-align:left; padding:10px 11px; letter-spacing:.02em;
+  }
+  .tl button:hover{border-color:var(--grn-dim)}
+  .tl button.on{border-color:var(--purp); background:var(--panel2); box-shadow:inset 0 0 0 1px var(--purp)}
+  .tl button .d{color:var(--amber); font-size:11px; letter-spacing:.14em; display:block; margin-bottom:3px}
+  .tl button .t{font-weight:700; color:#eafff3}
+  .tldetail{border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); padding:16px 18px; margin-top:12px; min-height:110px}
+  .tldetail h3{color:#eafff3; font-size:16px; margin-bottom:6px}
+  .tldetail h3 .d{color:var(--amber); font-size:12px; letter-spacing:.14em; margin-right:10px}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-size:11.5px; background:var(--panel)}
+  .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; padding:2px 8px; border:1px solid}
+  .tag.mon{color:var(--amber); border-color:var(--amber); background:rgba(255,176,0,.07)}
+  .tag.dead{color:var(--red); border-color:var(--red); background:rgba(255,77,77,.06)}
+  .tag.clean{color:var(--grn); border-color:var(--grn-dim); background:rgba(20,241,149,.06)}
+  .mono{font-size:12px; word-break:break-all}
+  footer{margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--dim); font-size:12.5px}
+  .term{color:var(--grn-dim)}
+  .warn{border:1px solid var(--line2); background:var(--panel); padding:14px 16px; color:var(--mut); font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span><span class="dot"></span>mainnet-beta · closed record</span>
+    <span>percolator · round 2 · the patch round</span>
+    <nav>
+      <a href="/">← C-1 post-mortem</a>
+      <a href="/round3">round 3</a>
+      <a href="/round4">round 4</a>
+      <a href="https://clawdcompute.us">clawdcompute.us</a>
+      <a href="https://github.com/Solizardking/percolator-bounties">github</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="kicker">// bug bounty — round 2 · closed record</div>
+    <h1>Percolator <span class="x">Round 2</span><br>The patch <span class="g">held — for us</span><span class="cursor"></span></h1>
+    <p class="sub">Round 1 fell at 19:50 EST on 2026-11-25 (the C-1 claim on this site&rsquo;s index). The house reloaded the same evening: a patched program and a fresh market. Our round-2 work was an audit of that patch — source diff, deployed-ELF confirmation, and a re-run of every round-1 lead. Verdict: C-1 was dead in the deployed bytes. The pot later drew down through the market&rsquo;s own designed bad-debt waterfall — not through us, and none of it to us. The maintainer has since deprecated the market; the round is closed with no claim by us. 🦞</p>
+    <div class="statusline">
+      <span class="st">STATUS: CLOSED — MARKET DEPRECATED</span>
+      <span>claim by us <b>NONE</b></span>
+      <span>pot <b>70 → 30.92 USDC</b> via designed waterfall</span>
+      <span>our work <b>read-only</b></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card"><h3>Pot at open</h3><div class="big g">70 USDC</div><div class="note">insurance 70,000,000 · shares 70,000,000 · OI 6,674,572 / 6,674,572 (matched house pair)</div></div>
+    <div class="card"><h3>Pot at final record</h3><div class="big a">30.92 USDC</div><div class="note">insurance flat 30,924,954 · drawn 39.075 USDC (55.8%) by the bad-debt waterfall</div></div>
+    <div class="card"><h3>Our capture</h3><div class="big">0</div><div class="note">read-only audit — no live transaction was sent or signed by any track</div></div>
+    <div class="card"><h3>Final state</h3><div class="big">OI 0 / 0</div><div class="note">last recorded 2026-11-26 17:31 EST · slot 474,316,563 · vault 172.51 USDC (shared collateral)</div></div>
+  </div>
+  <p class="dim small">Snapshot dates: targets verified on-chain 2026-11-25 ~21:41–21:47 EST; final state from the round-2 pot watch&rsquo;s last recorded read, 2026-11-26 17:31 EST. The market was deprecated by the maintainer afterwards and is left as-is.</p>
+
+  <section>
+    <h2><span class="n">01 /</span> Timeline — click an event</h2>
+    <div class="tl" id="tl"></div>
+    <div class="tldetail" id="tldetail"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">02 /</span> The C-1 patch — byte-verified in the deployed ELF</h2>
+    <p class="dim small">Track F diffed the round-2 source against round 1 and confirmed every change in the deployed core ELF. The patch is purely the C-1 class:</p>
+    <table>
+      <tr><th style="width:30%">Change</th><th>Detail</th></tr>
+      <tr><td>Init handlers</td><td>Every Init handler now <b>zeroes the full account</b> before writing fields — the stale-bytes reuse at the heart of C-1 has nowhere to live.</td></tr>
+      <tr><td>Length checks</td><td>Became exact (<code>==</code>) — no more short-account slack.</td></tr>
+      <tr><td>WithdrawInsurance</td><td>Gained a <code>curSh &lt;= totSh</code> require — forged shares above the total can no longer be redeemed.</td></tr>
+      <tr><td>CloseAccount</td><td>Zeroes all bytes and writes a permanent <code>MAGIC_CLOSED</code> tombstone — immediate <code>0x44454144</code> (&ldquo;DEAD&rdquo;) confirmed present in the deployed core ELF at file offset <code>0xa04</code>.</td></tr>
+      <tr><td>Not in the diff</td><td><code>handleFill</code>, <code>handleRefreshLeg</code>, <code>settleAndRefreshLeg</code> — unchanged, which is why the round-1 leads against them were re-run rather than assumed dead.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">03 /</span> Track verdicts &amp; leftovers</h2>
+    <table>
+      <tr><th style="width:120px">Verdict</th><th style="width:26%">Item</th><th>What it found</th></tr>
+      <tr><td><span class="tag dead">PATCHED</span></td><td><b>Track F — C-1 re-validation</b></td><td>C-1 as played in round 1 is dead — in source and in the deployed ELF (see section 02). All three programs were upgraded in place at the same sizes with new hashes.</td></tr>
+      <tr><td><span class="tag clean">CLEAN</span></td><td><b>Track E — fresh audit</b></td><td>Everything else clean: no sibling revive route pays out, insurance math floor-rounds pool-favorable, seeded state consistent, no anomalies across 13 portfolios. One leftover: the round-1 forged receipt still carries 8,536,876,367,535,870,429 phantom shares — inert, bound to the dead round-1 market.</td></tr>
+      <tr><td><span class="tag mon">WATCH</span></td><td><b>F1 — matcher Fill mode byte</b></td><td>Still present in source and ELF, but <b>not wired to the bounty market</b>: the only matcher config&rsquo;s LP sits on a different DEX, and the core dex-consistency check blocks Fills against this market. Becomes a pot route only if a matcher LP deploys on this DEX and takes a position here; endgame then caps at ~17.5 USDC per liquidation (<code>maxInsDrawBps</code> 2500). Never fired.</td></tr>
+      <tr><td><span class="tag mon">GRIEFING ONLY</span></td><td><b>Lead-001 / F4 — RefreshLeg forceHaircut</b></td><td>Still present with byte-identical semantics; <code>warmupSlots = 0</code> makes it exercisable as griefing against the house legs once price moves — but it can never reduce the 70 USDC principal, and attacker capture is bounded below the amount stolen. Not a pot route.</td></tr>
+    </table>
+    <p class="dim small">Full record: reports/ROUND2.md in <a href="https://github.com/Solizardking/percolator-bounties">github.com/Solizardking/percolator-bounties</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04 /</span> Programs &amp; accounts — public addresses</h2>
+    <table>
+      <tr><th>Component</th><th>Address / pin</th></tr>
+      <tr><td>Core program</td><td class="addr">GVV4HCAohuWDTXRHUYLpFECvTUhCUF2qys36vQKtYJsm · 73,224 B · <span class="mono">5f9e564b0db38020…</span> (round 1: c6dc8329…)</td></tr>
+      <tr><td>Matcher</td><td class="addr">EFLgSpuiyXxHJHFAWCZtmzdcTXeHguiMSUyRHN3z3FDR · 8,744 B · <span class="mono">ccb26bef36235204…</span> (round 1: 9d79d159…)</td></tr>
+      <tr><td>Oracle adapter</td><td class="addr">B4v96XfX4df9NtPbHjYsLTYkrjccGqWt4nsgyPpJbCSN · 20,920 B · <span class="mono">7056ff1716783cb9…</span> (round 1: 4a49d558…)</td></tr>
+      <tr><td>Market (SOL/USD)</td><td class="addr"><a href="https://solscan.io/account/BhYaG2JYRHGrLpWs85TroedmkcG7toX1Ly5YbG1FDZHH">BhYaG2JYRHGrLpWs85TroedmkcG7toX1Ly5YbG1FDZHH</a> · created 2026-11-26T01:55:29Z</td></tr>
+      <tr><td>DEX</td><td class="addr">CedQKVmmHuta5QcqRNkA96smV33LYtQBHo9wc1YcmFq3</td></tr>
+      <tr><td>Vault (shared collateral)</td><td class="addr">6k2H4GiRDGa7o9X8Ai99sGkPQGAvrAW7gVbKkAKuH2Fk</td></tr>
+      <tr><td>Admin</td><td class="addr">A3Mu2nQdjJXhJkuUDBbF2BdvgDs5KodNE9XsetXNMrCK</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="warn">
+      <b>Read this record for what it is:</b> Round 2 closed with <b>no claim by us</b> — our work was read-only (RPC reads, source diffing, disassembly), and no live transaction was sent or signed by any track. The insurance drawdown from 70 to 30.92 USDC is attributed by our Track G on-chain forensics to the market&rsquo;s designed bad-debt waterfall against the keeper&rsquo;s own zero-capital house leg, with cross-market capital-pinning as amplifier. Upstream&rsquo;s own history describes round 2 as claimed via cross-margin + hostile-oracle drain and shipped a structural cross-market isolation fix (<code>a056eee</code>); which flow was actually &ldquo;the round-2 claim&rdquo; is a question only the maintainer can settle — we flagged the discrepancy in our Round 3 audit rather than papering over it. Either way: none of the drawdown was captured by us, and nothing here claims otherwise.
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="term">clawd@bounty:~$</span> round 2 — the patch held, the waterfall paid the house leg, we took notes. Closed.</p>
+    <p>Data: Solizardking/percolator-bounties (public) · snapshots 2026-11-25/26 · part of <a href="https://clawdcompute.us">clawdcompute.us</a> · Round 1: <a href="/">C-1 post-mortem</a> · <a href="/round3">Round 3</a> · <a href="/round4">Round 4</a></p>
+  </footer>
+
+</div>
+<script>
+var TL = [
+  {d:"2026-11-25", t:"Round 1 falls", h:"C-1 claimed 19:50 EST — house reloads same evening",
+   b:"Round 1 was claimed at 19:50 EST on 2026-11-25 (the C-1 insurance account-reuse bug; the full post-mortem is the index page of this site). The house reloaded the bounty the same evening with a patched program and a fresh market — round 2."},
+  {d:"2026-11-25", t:"Targets verified", h:"Fresh market, fresh DEX, patched ELFs — ~21:41 EST",
+   b:"Round-2 targets verified on-chain: market BhYaG2JYRHGrLpWs85TroedmkcG7toX1Ly5YbG1FDZHH with insurance 70,000,000 (70 USDC), totalInsShares 70,000,000, and OI 6,674,572 long / 6,674,572 short — a matched house pair, unlike round 1 zero OI. Fresh DEX CedQKVmmHuta5QcqRNkA96smV33LYtQBHo9wc1YcmFq3. All three programs upgraded in place at the same sizes with new hashes. Pot watch re-armed on the new market."},
+  {d:"2026-11-25/26", t:"Track F verdict", h:"The patch is purely the C-1 class — and it is in the bytes",
+   b:"Track F diffed round-2 source against round 1 and confirmed the patch in the deployed core ELF: full zeroing on init, exact length checks, a curSh <= totSh require on WithdrawInsurance, and the CloseAccount MAGIC_CLOSED tombstone — the immediate 0x44454144 (DEAD) sits in the live core ELF at file offset 0xa04. C-1 as played in round 1 is dead."},
+  {d:"2026-11-25/26", t:"Tracks E + F leftovers", h:"Clean audit; two items survive as watch notes",
+   b:"Track E fresh audit: everything else clean — no sibling revive route pays out, insurance math floor-rounds pool-favorable, no anomalies across 13 portfolios; the round-1 forged receipt still carries 8,536,876,367,535,870,429 phantom shares, inert on the dead market. Track F leftovers: F1 (matcher Fill mode byte) still present but not wired to this DEX, and Lead-001 (RefreshLeg forceHaircut) griefing-only — neither is a pot route."},
+  {d:"2026-11-26", t:"The drawdown", h:"Insurance 70 → 30.92 USDC through the designed waterfall",
+   b:"Across 2026-11-26 the pot watch recorded insurance stepping down from the 70 USDC baseline to flat 30,924,954 — cumulative 39.075 USDC (55.8%) — with totalInsShares unchanged at 70,000,000 and no conservation break at any read. Track G forensics attributed it to the designed bad-debt waterfall self-draining against the keeper own zero-capital house leg on the prize market itself. Not a claim — and none of it ours: no track sent or signed a live transaction."},
+  {d:"2026-11-26", t:"Final record", h:"Flat at 30,924,954, OI 0 — round later deprecated",
+   b:"Last recorded state (17:31 EST, slot 474,316,563): insurance 30,924,954, totalInsShares 70,000,000, OI 0 long / 0 short, vault balance 172,512,847 (172.51 USDC of shared trader collateral). The maintainer later deprecated the market and left it as-is; upstream history credits the round to a cross-margin + hostile-oracle drain, fixed by structural cross-market isolation (a056eee). Round 3 opened the same day."}
+];
+var tlEl = document.getElementById('tl'), detEl = document.getElementById('tldetail');
+TL.forEach(function(ev, i){
+  var b = document.createElement('button');
+  b.innerHTML = '<span class="d">' + ev.d + '</span><span class="t">' + ev.t + '</span>';
+  b.addEventListener('click', function(){
+    tlEl.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    detEl.innerHTML = '<h3><span class="d">' + ev.d + '</span>' + ev.h + '</h3><p>' + ev.b + '</p>';
+  });
+  tlEl.appendChild(b);
+  if (i === TL.length - 1) b.click();
+});
+</script>
+</body>
+</html>
