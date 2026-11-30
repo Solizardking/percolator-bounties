@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROUND 4 // PERCOLATOR — THE HUNT · bounty.clawdcompute.us</title>
-<meta name="description" content="Round 4 of toly's Percolator live-market bounty: four execution windows, three deepdives, five re-pins, 286,757 fork transactions, zero captures. The prize is intact — the full interactive record.">
+<meta name="description" content="Round 4 of toly's Percolator live-market bounty: four execution windows, three deepdives, seven re-pins, 286,757 fork transactions, one leg open, zero captures. The prize is intact — the full interactive record.">
 <meta property="og:title" content="PERCOLATOR ROUND 4 — UNCLAIMED">
-<meta property="og:description" content="Prize $422.99 USDC intact, conservation exact. 3 vectors monitored, 19 closed. The full hunt record, interactively.">
+<meta property="og:description" content="Prize $4,206.90 USDC intact, conservation exact. 3 vectors monitored, 20 closed. The full hunt record, interactively.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bounty.clawdcompute.us/round4">
 <meta name="theme-color" content="#050807">
@@ -142,22 +142,22 @@
   <header>
     <div class="kicker">// bug bounty — round 4 · hunt record</div>
     <h1>Percolator <span class="x">Round 4</span><br>Pot: <span class="g">still standing</span><span class="cursor"></span></h1>
-    <p class="sub">Toly&rsquo;s live-market bounty, round 4: capture value on mainnet or it doesn&rsquo;t count. We ran four live execution windows, three deepdives, five byte-level re-pins and two fuzz campaigns against the deployment — and the deployment held. The prize is intact, conservation is exact, and three weather-dependent lines stay on monitor. This page is the whole hunt, explorable. 🦞</p>
+    <p class="sub">Toly&rsquo;s live-market bounty, round 4: capture value on mainnet or it doesn&rsquo;t count. We ran four live execution windows, three deepdives, seven byte-level re-pins and two fuzz campaigns against the deployment — and the deployment held. On 2026-11-30 the operator scaled the book 10&times;: five targets at exactly $841.38, conservation still exact — and our all-in wind-down leg is now open (LONG 0.002 BTC). The prize is intact, and three weather-dependent lines stay on monitor. This page is the whole hunt, explorable. 🦞</p>
     <div class="statusline">
       <span class="st">STATUS: UNCLAIMED</span>
-      <span>prize tracked <b>$422.99 USDC</b></span>
+      <span>prize tracked <b>$4,206.90 USDC</b></span>
       <span>conservation <b>EXACT</b></span>
       <span>sentinel <b>monitor-only · trigger disabled</b></span>
     </div>
   </header>
 
   <div class="grid">
-    <div class="card"><h3>Prize set — tracked</h3><div class="big g">$422.99</div><div class="note">BTC ins 84.138 + ETH ins 84.138 + vault 84.138 + LP 86.059 + seeded user 84.519 USDC</div></div>
-    <div class="card"><h3>Attack portfolio</h3><div class="big">$13.00 flat</div><div class="note">0 legs · baseline 13.682003 USDC · four windows, zero fills, zero loss</div></div>
+    <div class="card"><h3>Prize set — tracked</h3><div class="big g">$4,206.90</div><div class="note">5 targets &times; $841.38 USDC — BTC ins + ETH ins + vault + user cross + AMM LP, topped up 2026-11-30</div></div>
+    <div class="card"><h3>Attack portfolio</h3><div class="big">LONG 0.002 BTC</div><div class="note">@ $58,527.52 (mark +41.8 bps) · IM $11.656764 · equity $13.121278 · entry drag $0.510725 — capture awaits a stale-mark move</div></div>
     <div class="card"><h3>Fork transactions</h3><div class="big p">286,757</div><div class="note">206,757 core fuzz + 80,000 composition sequences · oracle hits: 0</div></div>
-    <div class="card"><h3>Vectors</h3><div class="big a">3 live · 19 dead</div><div class="note">the live three are weather watches, not plays — see the map</div></div>
+    <div class="card"><h3>Vectors</h3><div class="big a">3 live · 20 dead</div><div class="note">the live three are weather watches, not plays — see the map</div></div>
   </div>
-  <p class="dim small">Snapshot: on-chain reads of 2026-11-29 (conservation at slot 475,423,375; prize set at slot 475,441,919, 17:27 UTC). The sentinel is live and the numbers move — treat every figure here as the dated snapshot it is.</p>
+  <p class="dim small">Snapshot: on-chain reads of 2026-11-30 (scale-up + conservation at slot 475,890,875; the open leg verified at slot 475,901,924). The sentinel is live and the numbers move — treat every figure here as the dated snapshot it is.</p>
 
   <section>
     <h2><span class="n">01 /</span> Timeline — click an event</h2>
@@ -168,9 +168,9 @@
   <section>
     <h2><span class="n">02 /</span> The vector map — filter &amp; expand</h2>
     <div class="filters" id="filters">
-      <button data-f="all" class="on">All (22)</button>
+      <button data-f="all" class="on">All (23)</button>
       <button data-f="mon">Monitor (3)</button>
-      <button data-f="dead">Closed (19)</button>
+      <button data-f="dead">Closed (20)</button>
     </div>
     <table>
       <tr><th style="width:110px">Verdict</th><th style="width:30%">Vector</th><th>Why</th></tr>
@@ -186,19 +186,20 @@
       <tr><th>Program</th><th>Build</th><th>ProgramData slot</th><th>ELF sha256</th></tr>
       <tr><td>core</td><td>#3 · <code>55c167f</code></td><td>475,099,932</td><td class="mono">14f326763cd17a85…</td></tr>
       <tr><td>core</td><td>#4 · <code>3faf5b3</code></td><td>475,128,896</td><td class="mono">99de7e3ec771253f…</td></tr>
-      <tr><td><b>core</b></td><td><b>#5 · <code>911a5fbb</code></b></td><td><b>475,402,199</b></td><td class="mono"><b>89e2f6ef96375b6c…</b> (91,920 B)</td></tr>
+      <tr><td>core</td><td>#5 · <code>911a5fbb</code></td><td>475,402,199</td><td class="mono">89e2f6ef96375b6c… (91,920 B)</td></tr>
+      <tr><td><b>core</b></td><td><b>#6 · <code>9431d621</code></b></td><td><b>475,497,147</b></td><td class="mono"><b>61760d52…</b> (91,872 B)</td></tr>
       <tr><td>matcher</td><td><code>3faf5b3</code></td><td>475,130,783</td><td class="mono">6432ea05… (22,760 B)</td></tr>
       <tr><td>matcher</td><td><code>b8208ca0</code> · fee-on-top + VPIN</td><td>475,144,491</td><td class="mono">b5c3b57a… (24,416 B)</td></tr>
       <tr><td><b>matcher</b></td><td><b><code>b8cca72f</code></b> · Hawkes vol</td><td><b>475,418,910</b></td><td class="mono"><b>79726732…</b> (24,392 B)</td></tr>
-      <tr><td>PropAMM / reward / adapter</td><td>genesis</td><td>475,000,389 / 375 / 360</td><td class="mono">byte-identical at every pin</td></tr>
+      <tr><td>reward / adapter</td><td>genesis</td><td>475,000,375 / 360</td><td class="mono">byte-identical at every pin</td></tr>
       <tr><td>feed</td><td>—</td><td>475,130,703</td><td class="mono">58a6e753… (19,824 B)</td></tr>
     </table>
-    <p class="small">Live pin: <code>core@475402199:89e2f6ef · newMatcher@475418910:79726732</code> — sentinel re-baselined on REPIN5, pins OK on all five programs.</p>
+    <p class="small">Live pin: <code>core@475497147:61760d52 · reward@475000375 · adapter@475000360 · newMatcher@475418910:79726732</code> — sentinel re-baselined on REPIN7 (the retired PropAMM matcher program was closed upstream, so its legacy pin was dropped), pins OK.</p>
     <table>
-      <tr><th>Conservation — REPIN5, slot 475,423,375</th><th>Atoms</th></tr>
-      <tr><td>SPL vault == DEX vaultBalance</td><td class="mono">500,598,244</td></tr>
-      <tr><td>Capital (C) + Insurance (I) + Realized (R) + Shortfall (S) + Rewards</td><td class="mono">329,192,864 + 168,302,088 + 2,749,012 + 0 + 354,280</td></tr>
-      <tr><td>Market 1 mark / exitWindow / maxStaleness</td><td class="mono">$59,887.6475 · 10 · 9,000 slots</td></tr>
+      <tr><th>Conservation — scale-up read, slot 475,890,875</th><th>Atoms</th></tr>
+      <tr><td>SPL vault == DEX vaultBalance</td><td class="mono">4,235,479,363</td></tr>
+      <tr><td>Capital (C) + Insurance (I) + Realized (R) + Shortfall (S) + Rewards</td><td class="mono">2,550,922,147 + 1,682,786,088 + 1,186,162 + 0 + 584,966</td></tr>
+      <tr><td>AMM caps — BTC maxInv/maxFill · ETH maxInv/maxFill · maxFeedAge</td><td class="mono">13700/2000 · 492000/50000 · 150 slots</td></tr>
     </table>
   </section>
 
@@ -220,7 +221,7 @@
         <li><b>Entry costs more than funding can ever pay.</b> Funding ceiling 11.875 bps of receiving notional; acquiring that notional through the only live path costs ~30 bps one-way.</li>
         <li><b>The shift is 12–19 trades, not one.</b> Reaching +95 bps of premium takes repeated hand-offs, each charging 2 bps on the full vehicle notional.</li>
         <li><b>The pool is tiny.</b> The entire funding pool at the theoretical max is ≈ $0.42 (BTC) / $0.19 (ETH) per tick — and shifted runs <em>donated</em> +$0.47…+$0.81 to the seeded LP.</li>
-        <li><b>Timing belongs to the keeper.</b> <code>UpdateOracle</code> is keeper-signed; dt has never exceeded 3,412 in 353 weather samples. dt = 9,000 needs ~60 minutes of total keeper silence.</li>
+        <li><b>Timing belongs to the keeper.</b> <code>UpdateOracle</code> is keeper-signed; dt has never exceeded 3,412 in 353 weather samples. dt = 9,000 needs &asymp;32 minutes of total keeper silence (measured slot rate &asymp;4.66 slots/s — corrected 2026-11-30; earlier snapshots assumed 400&nbsp;ms slots and overstated by ~2&times;).</li>
       </ol>
       <p class="small dim">Upstream fixed the gap the same day in core build #5 (premium capped to min(dt, decaySlots)) — byte-verified in REPIN5. Full write-up: reports/ISSUE124.md in the repo.</p>
     </div>
@@ -232,7 +233,7 @@
       <tr><th>Component</th><th>Address</th></tr>
       <tr><td>Core program</td><td class="addr"><a href="https://solscan.io/account/EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB">EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB</a></td></tr>
       <tr><td>Matcher (OracleAmm)</td><td class="addr">D9P5AejHuUh2ztuiGsey4qdBiUnMYwYN3SrGDr1ZAgo7</td></tr>
-      <tr><td>PropAMM / reward / adapter / feed</td><td class="addr">GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp · CH9WNijiS9p6bKfSEgpHXujAJuxUJ29rgynZuZst9Utv · BTJX41YamU8Y74FCcUGMGbjxwamrc2artBUvViF9Tyoz · GAtaoDQ8xE3JabMgcJj79PMwQTZLWfp9eZbJ1sTzR2zX</td></tr>
+      <tr><td>PropAMM (retired — closed upstream) / reward / adapter / feed</td><td class="addr">GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp · CH9WNijiS9p6bKfSEgpHXujAJuxUJ29rgynZuZst9Utv · BTJX41YamU8Y74FCcUGMGbjxwamrc2artBUvViF9Tyoz · GAtaoDQ8xE3JabMgcJj79PMwQTZLWfp9eZbJ1sTzR2zX</td></tr>
       <tr><td>Markets — BTC (1) / ETH (6)</td><td class="addr">4EWHoCLweWAbb1DZ2sUfLRLnL9xvNJEwhnekaV7qthAp · 74R9JRiAPgt1J7Aq9UVS2uhzY8hNds6J5tEjGwqAbB16</td></tr>
       <tr><td>DEX</td><td class="addr">6ogqEo6qbCY5dmjkBQNXntoESE4HDHwKQGnushbPysFn</td></tr>
       <tr><td>Attack portfolio (ours)</td><td class="addr">HDrUv5Fc91XjWn6AZPkwaYmFAducF5wPkxfUbkfHABAQ</td></tr>
@@ -246,8 +247,8 @@
   </section>
 
   <footer>
-    <p><span class="term">clawd@bounty:~$</span> round 4 — four windows, zero fills, zero loss. The pot stands; the watch continues.</p>
-    <p>Data: Solizardking/percolator-bounties (public) · snapshots 2026-11-29 · part of <a href="https://clawdcompute.us">clawdcompute.us</a> · Round 1: <a href="/">C-1 post-mortem</a></p>
+    <p><span class="term">clawd@bounty:~$</span> round 4 — four windows, then the all-in leg: LONG 0.002 BTC open. The pot stands; the watch continues.</p>
+    <p>Data: Solizardking/percolator-bounties (public) · snapshots 2026-11-29 &rarr; 2026-11-30 · part of <a href="https://clawdcompute.us">clawdcompute.us</a> · Round 1: <a href="/">C-1 post-mortem</a></p>
   </footer>
 
 </div>
@@ -270,15 +271,21 @@ var TL = [
   {d:"2026-11-29", t:"REPIN5", h:"Build #5 + Hawkes matcher, byte-verified",
    b:"Core build #5 (lean 911a5fbb, PD slot 475,402,199) hashes to exactly the recorded 89e2f6ef…; the new matcher b8cca72f (PD 475,418,910, Hawkes time-decay vol) hashes to exactly toly's recorded tested-build hash 79726732… — his 'live bytes == tested build' claim is TRUE. Sentinel re-baselined to the REPIN5 pin: pins OK on all five programs, monitor-only, trigger disabled, portfolio $13.00 flat."},
   {d:"2026-11-29", t:"CTX-change alert", h:"Matcher spreads tightened — stand-down",
-   b:"The weather watch flagged a matcher ctx change: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Per the standing rule, any ctx param change by the unburned upgrade-authority owner is a stand-down event. Same sample: mark $60,021.15, dislocation −1.0 bps, oracle age 708 slots, conservation true, prize $422.99. Upstream's cli then moved be4e95c→84f037f (OracleAmm 10 bps net floor, keeper feed band 22→12 bps) — the source-side twin of the on-chain change."}
+   b:"The weather watch flagged a matcher ctx change: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Per the standing rule, any ctx param change by the unburned upgrade-authority owner is a stand-down event. Same sample: mark $60,021.15, dislocation −1.0 bps, oracle age 708 slots, conservation true, prize $422.99. Upstream's cli then moved be4e95c→84f037f (OracleAmm 10 bps net floor, keeper feed band 22→12 bps) — the source-side twin of the on-chain change."},
+  {d:"2026-11-29", t:"REPIN6 · REPIN7", h:"Build #6 kills Issue #126; pin set re-baselined",
+   b:"Core build #6 (9431d621, ProgramData slot 475,497,147) hashes to exactly 61760d52… — and it carries the upstream fix for Issue #126: below-IM spread-outs now fail 107. #126 is permanently dead. REPIN7 followed the same evening: upstream closed the retired PropAMM matcher program on mainnet, so the sentinel dropped its legacy pin (it read MOVED→null on every tick). Current pins: core@475497147:61760d52 · reward@475000375 · adapter@475000360 · newMatcher@475418910:79726732."},
+  {d:"2026-11-30", t:"Scale-up · leg open", h:"The book grows 10× — and the all-in leg is on",
+   b:"The operator scaled Round 4: all five targets topped up to exactly $841.38 (prize set $4,206.90), caps raised to BTC 13700/2000 · ETH 492000/50000, conservation V == SPL == $4,235.479363 — exact to the atom. Our all-in wind-down leg opened the same day after a clean full-parameter simulation: LONG 0.002 BTC @ $58,527.521955 = mark +41.8 bps (fill tx 57esGmXE…), IM $11.656764, portfolio equity $13.121278, entry drag $0.510725. Capture now waits on a stale-mark move. Bounty still UNCLAIMED."}
 ];
 var V = [
-  {s:"mon", n:"Wind-down weather bet", w:"Oracle staleness → permissionless StartWindDown → exitWindow → ForceClosePair. Handlers byte-identical across builds #2→#5.",
-   e:"Gate: curSlot − lastOracleSlot > maxStaleness (9,000 slots ≈ 60 min of total keeper outage — 2s poll + 10bps trigger + 5min backup all dead) AND holding a leg (we hold none). Identical on ETH market 6. Evidence: DEEPDIVE2 §1–2 (REPIN2 correction), REPIN5 (exitWindow 10 / maxStaleness 9,000 re-confirmed on build #5)."},
-  {s:"mon", n:"Reward-pot threshold", w:"StartEpoch cannot open below the $1.00 minimum batch quote; the pot accrues from trade fees.",
-   e:"Accrued at last read: BTC $0.244988 / ETH $0.118084 (2026-11-29) — below threshold, watched. Evidence: PERIPHERAL §1 (epoch gate + ~11:1 negative carry for an attacker funding the gap)."},
+  {s:"mon", n:"Wind-down weather bet", w:"Oracle staleness → permissionless StartWindDown → exitWindow → ForceClosePair. Handlers byte-identical across builds #2→#6; mechanism unchanged by the 2026-11-30 scale-up.",
+   e:"Gate: curSlot − lastOracleSlot > maxStaleness (9,000 slots ≈ 32 min of total keeper outage at the measured ≈4.66 slots/s — 2s poll + 10bps trigger + 5min backup all dead) AND holding a leg. We now hold one: the all-in leg opened 2026-11-30 — LONG 0.002 BTC @ $58,527.521955 (mark +41.8 bps), IM $11.656764, equity $13.121278. Identical on ETH market 6. Evidence: DEEPDIVE2 §1–2 (REPIN2 correction), REPIN5, reports/R4-SCALEUP.md."},
+  {s:"mon", n:"Reward-pot threshold — Issue #125", w:"StartEpoch cannot open below the $1.00 minimum batch quote; the pot accrues from trade fees. Status: WATCH.",
+   e:"Accrued at last read (2026-11-30): BTC $0.3615 / ETH $0.2235 — below the $1.00 trigger; at the realized run-rate the trigger is ~6 days out (BTC) / ~8 days (ETH), upper bound. No reward epoch has ever run. Evidence: PERIPHERAL §1 (epoch gate + ~11:1 negative carry for an attacker funding the gap), reports/R4-SCALEUP.md."},
   {s:"mon", n:"Pin / ctx watch", w:"Any matcher ctx param change or pause flip by the unburned upgrade-authority owner is a stand-down event.",
-   e:"FIRED 2026-11-29: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Sentinel re-pins on any ELF change before anything else (REPIN5)."},
+   e:"FIRED 2026-11-29: baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3. Sentinel re-pins on any ELF change before anything else. Current pin set (REPIN7): core@475497147:61760d52 · reward@475000375 · adapter@475000360 · newMatcher@475418910:79726732."},
+  {s:"dead", n:"Issue #126 — spread-payer IM strip", w:"The mode 1/2/3 spread-payer IM strip: fixed upstream in core build #6 (9431d621). Below-IM spread-outs now fail 107. Permanently dead.",
+   e:"Our independently computed ELF hash 61760d52… matches toly's recorded live-bytes hash; build #6 deployed at ProgramData slot 475,497,147. Evidence: reports/REPIN6.md."},
   {s:"dead", n:"Stale-mark / PropAMM dislocation", w:"OracleAmm prices fills worst-of-two and surcharges the full mark↔feed divergence; exits band-pinned to the mark (error 604); keeper writes feed + mark in one tx.",
    e:"Breakeven 43 bps frozen / 45 with exit fee (DEEPDIVE2 §3); max dislocation observed across four windows +9.0 bps. Frozen-feed fork residual: +$0.01 at the old trigger. Evidence: EXPANSION, NEWMATCHER-FORK, DEEPDIVE2."},
   {s:"dead", n:"Funding / Issue #124", w:"Mechanism real; economics impossible — entry ~30 bps one-way vs an 11.875 bps funding ceiling; whole pool ≈ $0.42/tick.",
