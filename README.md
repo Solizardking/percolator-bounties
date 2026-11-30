@@ -19,18 +19,21 @@ more than you put in, on-chain, or it doesn't count.
   `9b45ad1` ABI change; prizes intact at every read since, pot watch
   still running. → [`reports/round3/`](reports/round3/) ·
   https://bounty.clawdcompute.us/round3
-- **Round 4 — UNCLAIMED (the live hunt).** No capture has occurred. The
-  prize set tracked at the last read (2026-11-29) is **$422.99 USDC**
-  and intact; conservation has held exactly at every sample. The work:
-  four execution windows, three deepdives, five re-pins, two fuzz
-  campaigns (286,757 fork transactions, zero oracle hits), and one
-  upstream issue (#124) investigated to a fork-proven dead end — which
-  upstream then fixed in core build #5. → https://bounty.clawdcompute.us/round4
+- **Round 4 — UNCLAIMED (the live hunt).** No capture has occurred.
+  On 2026-11-30 the operator **scaled the book 10×**: the prize set is
+  now **$4,206.90 USDC** (five targets at exactly $841.38), verified
+  on-chain with conservation exact (V == SPL == $4,235.479363). The
+  work: four execution windows, three deepdives, six re-pins, two fuzz
+  campaigns (286,757 fork transactions, zero oracle hits), and two
+  upstream issues investigated to dead ends — #124, fixed in core
+  build #5, and #126, fixed in build #6. The surviving lines are
+  weather-and-threshold watches; an all-in sizing run for the
+  wind-down leg is in preparation. → https://bounty.clawdcompute.us/round4
 
 ## What's here
 
 - [`VECTOR-MAP.md`](VECTOR-MAP.md) — the Round 4 consolidated map:
-  3 vectors alive (monitor-only), 19 dead with the one-line reason
+  3 vectors alive (monitor-only), 20 dead with the one-line reason
   each, the byte-verified build pins, and the key public addresses.
 - [`reports/`](reports/) — the full reports:
   - `ROUND2.md` — the patch-round record: targets, the C-1 patch
@@ -53,6 +56,13 @@ more than you put in, on-chain, or it doesn't count.
     and five more angles, all dead
   - `REPIN4.md`, `REPIN5.md` — byte-level re-pins for core builds #4
     and #5 and matcher `b8cca72f`
+  - `REPIN6.md`, `REPIN7.md` — core build #6 (`9431d621`, the #126 fix,
+    byte-verified) and the pin re-baseline after upstream closed the
+    retired PropAMM matcher
+  - `R4-SCALEUP.md` — the 2026-11-30 scale-up: the book at $4,206.90
+    (5 × $841.38), chain-verified; every hunt line recomputed at the
+    new scale, the slots→wall-clock correction (≈32 min staleness
+    gate, not ~60), and the predictor-replay verdict (inert)
 - [`site/`](site/) — the sources of the interactive pages served at
   bounty.clawdcompute.us: `round4.html` (/round4), `round3.html`
   (/round3), `round2.html` (/round2).

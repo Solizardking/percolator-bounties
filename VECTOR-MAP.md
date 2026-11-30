@@ -1,6 +1,6 @@
 # Round 4 — consolidated vector map
 
-*Snapshot: 2026-11-29 (sentinel live; figures move). Every verdict below is
+*Snapshot: 2026-11-30 (sentinel live; figures move). Every verdict below is
 derived from the landed on-chain ELFs and fork execution on live state —
 never from source claims alone. "Bytes over claims."*
 
@@ -9,17 +9,22 @@ never from source claims alone. "Bytes over claims."*
 - **Bounty: UNCLAIMED.** No capture has occurred in Round 4. The only claim
   on this program family remains Round 1 (C-1 forged insurance shares,
   70 USDC, fixed upstream).
-- Prize set tracked (weather-watch read, 2026-11-29 17:27 UTC, slot
-  475,441,919): **$422.99274 USDC** — BTC insurance 84.138 + ETH insurance
-  84.138 + vault portfolio equity 84.138 + LP equity 86.05933 + seeded-user
-  equity 84.51941.
-- Conservation: **exact** at every sample (REPIN5, slot 475,423,375:
-  SPL 500,598,244 == C 329,192,864 + I 168,302,088 + R 2,749,012 + S 0 +
-  rewards 354,280 atoms).
+- **The book was scaled 10× on 2026-11-30** (percolator-cli `5677c4d2`;
+  record: [`reports/R4-SCALEUP.md`](reports/R4-SCALEUP.md)). Prize set
+  tracked (on-chain read, 2026-11-30, slot 475,890,875): **$4,206.90
+  USDC** — five targets at exactly $841.38 each: BTC insurance 841.38 +
+  ETH insurance 841.38 + vault portfolio equity 841.38 + LP equity
+  841.38 + user-cross equity 841.38 (the user now sits **against the
+  AMM vault**: +0.003 BTC / −0.1 ETH; the old counterparty was closed).
+- Conservation: **exact** at every sample (2026-11-30, slot 475,890,875:
+  SPL == DEX vaultBalance == $4,235.479363 == C 2,550,922,147 +
+  I 1,682,786,088 + R 1,186,162 + S 0 + rewards 584,966 atoms).
 - Attack side: portfolio `HDrUv5Fc91XjWn6AZPkwaYmFAducF5wPkxfUbkfHABAQ`
   $13.00 flat, 0 legs; wallet `2xmWCSAD9bpUEysG9jTXkwWYLWRfGK57KdUngjSesaCs`
   0.682003 USDC + 0.086832856 SOL. Capture baseline 13.682003 USDC.
-  Four execution windows: zero fills, zero loss.
+  Four execution windows: zero fills, zero loss. An all-in sizing run
+  for the wind-down leg is in preparation (inventory taken 2026-11-30;
+  simulation-gated; no position opened at this snapshot).
 - Sentinel: **monitor-only, trigger disabled.** Zero-loss gate: no
   signature until a full mainnet-parameter simulation of the exact
   observed pattern clears.
@@ -28,8 +33,8 @@ never from source claims alone. "Bytes over claims."*
 
 | # | Vector | Why it survives | Gate / state |
 |---|---|---|---|
-| A1 | Wind-down weather bet | Oracle staleness → permissionless `StartWindDown` → `exitWindow` → `ForceClosePair`; handlers byte-identical across builds #2→#5 | Needs `curSlot − lastOracleSlot > maxStaleness` (9,000 slots ≈ 60 min of total keeper outage) **and** holding a leg (we hold none). Identical on ETH market 6. Keeper intel: 2 s poll + 10 bps trigger + 5 min backup |
-| A2 | Reward-pot threshold | `StartEpoch` cannot open below the $1.00 min batch quote | Accrued BTC $0.244988 / ETH $0.118084 (2026-11-29 read) — below threshold; watched |
+| A1 | Wind-down weather bet | Oracle staleness → permissionless `StartWindDown` → `exitWindow` → `ForceClosePair`; handlers byte-identical across builds #2→#5 | Needs `curSlot − lastOracleSlot > maxStaleness` (9,000 slots ≈ **32 min** of total keeper outage — measured 4.66 slots/s; corrects the ≈60 min figure in earlier snapshots) **and** holding a leg (we hold none). Identical on ETH market 6. Keeper intel: 2 s poll + 10 bps trigger + 5 min backup. At the scaled caps our $13 is IM-capital-bound: one maxFill BTC leg ≈ $115.9 notional (capture ≈ $0.70 at the +60 bps trigger); full headroom (0.0115 BTC) needs ~$67 IM |
+| A2 | Reward-pot threshold | `StartEpoch` cannot open below the $1.00 min batch quote | Accrued BTC $0.3615 / ETH $0.2235 (2026-11-30 read) — below threshold; watched. Zero epochs have ever run; run-rate ~$0.108 / ~$0.098 per day (upper bound — includes scale-run volume) puts the $1.00 trigger ~6 d (BTC) / ~8 d (ETH) out. Promotion condition unchanged by the scale-up |
 | A3 | Pin / ctx watch | The upgrade authority is **not burned**; any matcher ctx param change or pause flip is a stand-down event | **Fired 2026-11-29:** baseSpreadBps 25→13, reduceSpreadBps 25→13, crossBetaBps 5→3, maxSkewBps 5→3 |
 
 ## DEAD — with the one-line reason
@@ -55,6 +60,7 @@ never from source claims alone. "Bytes over claims."*
 | D17 | Healthy liquidation of prize portfolios | Simulations return `positionHealthy` (0x74) / `legNotFound` (0x7d) |
 | D18 | Cross-margin isolation drain | Fixed after Round 2 |
 | D19 | Frozen-feed residual (matcher V2) | +$0.01 at the +60 bps trigger (fork max +$3.35 at −500 bps with repeated clips); needs feed+mark frozen ~60 s and keeper revival to exit; conservation exact throughout — not a claim path, trigger not re-armed |
+| D20 | Issue #126 — mode 1/2/3 spread-payer IM strip | Fixed upstream in core build #6 (`9431d621`, ProgramData slot 475,497,147): below-IM spread-outs now hit `requirePortfolioIm` and fail 107. Byte-verified — our ELF extent hash `61760d52…` matches toly's recorded live-bytes hash. The wind-down composition note died with it (mode 1 still executes on a stale oracle, but can no longer strip a portfolio below IM). Permanently dead — [`reports/REPIN6.md`](reports/REPIN6.md) |
 
 ## Build pins (byte-verified)
 
@@ -64,17 +70,19 @@ Hashing convention: sha256 over the ELF's own extent (phdr/shdr end).
 |---|---|---|---|---|
 | core `EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB` | #3 `55c167f` | 475,099,932 | `14f326763cd17a85…` | 160,000 B (padded) |
 | core | #4 `3faf5b3` | 475,128,896 | `99de7e3ec771253f…` | 160,000 B (padded) |
-| core | **#5 `911a5fbb`** | **475,402,199** | **`89e2f6ef96375b6c…`** | 91,920 B |
+| core | #5 `911a5fbb` | 475,402,199 | `89e2f6ef96375b6c…` | 91,920 B |
+| core | **#6 `9431d621`** (#126 fix) | **475,497,147** | **`61760d52a284e087…`** | 91,872 B |
 | matcher `D9P5AejHuUh2ztuiGsey4qdBiUnMYwYN3SrGDr1ZAgo7` | `3faf5b3` | 475,130,783 | `6432ea05…` | 22,760 B |
 | matcher | `b8208ca0` (fee-on-top + VPIN) | 475,144,491 | `b5c3b57a…` | 24,416 B |
 | matcher | **`b8cca72f`** (Hawkes time-decay vol) | **475,418,910** | **`79726732…`** | 24,392 B |
-| PropAMM `GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp` | genesis | 475,000,389 | byte-identical at every pin | — |
+| PropAMM `GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp` | genesis | 475,000,389 | byte-identical at every pin — **program closed on mainnet by upstream cleanup 2026-11-29; pin dropped (REPIN7)** | — |
 | reward `CH9WNijiS9p6bKfSEgpHXujAJuxUJ29rgynZuZst9Utv` | genesis | 475,000,375 | byte-identical | — |
 | adapter `BTJX41YamU8Y74FCcUGMGbjxwamrc2artBUvViF9Tyoz` | genesis | 475,000,360 | byte-identical | — |
 | feed `GAtaoDQ8xE3JabMgcJj79PMwQTZLWfp9eZbJ1sTzR2zX` | — | 475,130,703 | `58a6e753…` | 19,824 B |
 
-Current pin string:
-`core@475402199:89e2f6ef,matcher@475000389,reward@475000375,adapter@475000360,newMatcher@475418910:79726732`
+Current pin string (REPIN7 — legacy matcher pin dropped after upstream
+closed that program):
+`core@475497147:61760d52,reward@475000375,adapter@475000360,newMatcher@475418910:79726732`
 
 ## Key addresses (public on-chain data)
 
