@@ -27,8 +27,8 @@ more than you put in, on-chain, or it doesn't count.
   campaigns (286,757 fork transactions, zero oracle hits), and two
   upstream issues investigated to dead ends — #124, fixed in core
   build #5, and #126, fixed in build #6. The surviving lines are
-  weather-and-threshold watches; an all-in sizing run for the
-  wind-down leg is in preparation. → https://bounty.clawdcompute.us/round4
+  weather-and-threshold watches; the all-in wind-down leg is open
+  (LONG 0.002 BTC, opened 2026-11-30). → https://bounty.clawdcompute.us/round4
 
 ## What's here
 

@@ -38,8 +38,9 @@ On 2026-11-30 the operator scaled Round 4 up by an order of magnitude
   and both equities are exact.
 - **Caps as stored match the commits exactly** (BTC 13700/2000,
   ETH 492000/50000, maxFeedAge 150, fee 2 bps).
-- Counterparty account no longer exists. Attack side untouched:
-  portfolio $13.00 flat, 0 legs.
+- Counterparty account no longer exists. Attack side at this read:
+  portfolio $13.00 flat, 0 legs — the all-in leg has since been
+  opened (see A1 below).
 - Program pins unchanged — the scale-up moved no code (see REPIN6 /
   REPIN7 for the current pin set; core is build #6, `9431d621`).
 
@@ -60,11 +61,20 @@ both (IM $19.69). Capture at the +60 bps trigger dislocation ≈ $0.70
 gross; ≈ $5.80 at 500 bps. The old fill-count-bound plan (~$93
 notional) is obsolete; the binding constraint flipped to our own IM
 capital. A full-headroom BTC leg (0.0115 BTC ≈ $666 notional) would
-need ~$67 of IM. An all-in sizing run is in preparation — capital
-inventory taken 2026-11-30, the max-size leg is being prepared under
-the standing zero-loss gate (full mainnet-parameter simulation before
-any signature); no position had been opened at the time of writing,
-and the sentinel trigger remains **disabled**.
+need ~$67 of IM. The all-in leg has since been **opened**
+(2026-11-30, after the scale-up read above): the live quote stack
+runs above the +35 bps playbook limit, so the open limit was widened
+to mark +60 bps; the full mainnet-parameter simulation then cleared
+cleanly, a $0.632003 top-up (tx
+`2p3iJnpx4zmK36S4SLkS4x2ENCnPFRj6FqfKKhtiXwujuMEWuAAhrTmmKAXawKvBPZf8ieGRA3nKGaEsECKHMTfZ`)
+brought capital to $13.632003, and the max-size leg filled —
+**LONG 0.002 BTC @ $58,527.521955 = mark +41.8 bps** (fill tx
+`57esGmXEF8XXiYCnUwQ7ACpsryjfbxAkpNmngTQPa96HyikFR4qYdqKgmtWY5YTm4qdG5ST2Ah7U9uzKNFFpF5jL`),
+notional ≈ $117.06. Verified on-chain at slot 475,901,924:
+IM $11.656764, MM $6.994059, capital $6.127219, portfolio equity
+$13.121278 — entry drag $0.510725 (≈41.8 bps quote stack + 2 bps
+fee), as priced in advance. The sentinel trigger remains
+**disabled**.
 
 **Reward-pot threshold (A2 / Issue #125) — WATCH, condition
 unchanged.** The scale-up touched nothing in the reward path:
@@ -145,5 +155,6 @@ untouched and the AMM still fails closed past 150 slots).
 
 *Method note: this record is research and monitoring. The sentinel is
 monitor-only with its trigger disabled; nothing here documents arming
-mechanics, and no capture has occurred — the bounty remains
-**UNCLAIMED**.*
+mechanics. The all-in leg is open at a +41.8 bps entry drag; capture
+now depends on a stale-mark move, and none has occurred — the bounty
+remains **UNCLAIMED**.*

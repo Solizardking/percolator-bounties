@@ -20,11 +20,14 @@ never from source claims alone. "Bytes over claims."*
   SPL == DEX vaultBalance == $4,235.479363 == C 2,550,922,147 +
   I 1,682,786,088 + R 1,186,162 + S 0 + rewards 584,966 atoms).
 - Attack side: portfolio `HDrUv5Fc91XjWn6AZPkwaYmFAducF5wPkxfUbkfHABAQ`
-  $13.00 flat, 0 legs; wallet `2xmWCSAD9bpUEysG9jTXkwWYLWRfGK57KdUngjSesaCs`
-  0.682003 USDC + 0.086832856 SOL. Capture baseline 13.682003 USDC.
-  Four execution windows: zero fills, zero loss. An all-in sizing run
-  for the wind-down leg is in preparation (inventory taken 2026-11-30;
-  simulation-gated; no position opened at this snapshot).
+  now holds the all-in leg — **LONG 0.002 BTC @ $58,527.521955**
+  (opened 2026-11-30 after a clean full-parameter simulation; fill tx
+  `57esGmXEF8XXiYCnUwQ7ACpsryjfbxAkpNmngTQPa96HyikFR4qYdqKgmtWY5YTm4qdG5ST2Ah7U9uzKNFFpF5jL`),
+  IM $11.656764, equity $13.121278 at slot 475,901,924 after $0.510725
+  of entry drag; wallet `2xmWCSAD9bpUEysG9jTXkwWYLWRfGK57KdUngjSesaCs`
+  0.05 USDC + 0.086815599 SOL. Capture baseline 13.682003 USDC.
+  Four execution windows: zero fills, zero loss. The wind-down leg is
+  open; capture depends on a stale-mark move.
 - Sentinel: **monitor-only, trigger disabled.** Zero-loss gate: no
   signature until a full mainnet-parameter simulation of the exact
   observed pattern clears.
