@@ -27,8 +27,13 @@ more than you put in, on-chain, or it doesn't count.
   campaigns (286,757 fork transactions, zero oracle hits), and two
   upstream issues investigated to dead ends — #124, fixed in core
   build #5, and #126, fixed in build #6. The surviving lines are
-  weather-and-threshold watches; the all-in wind-down leg is open
-  (LONG 0.002 BTC, opened 2026-11-30). → https://bounty.clawdcompute.us/round4
+  weather-and-threshold watches. The all-in leg (LONG 0.002 BTC,
+  opened 2026-11-30) has since been **exited** by the armed
+  sentinel's corrected exit at +106 bps over entry —
+  **+$1.141099 realized**, a normal profit, **not a bounty
+  capture**; the sentinel is now armed-live in cycle 2 and the
+  hunt continues autonomously. The bounty remains **UNCLAIMED**.
+  → https://bounty.clawdcompute.us/round4
 
 ## What's here
 
@@ -62,7 +67,9 @@ more than you put in, on-chain, or it doesn't count.
   - `R4-SCALEUP.md` — the 2026-11-30 scale-up: the book at $4,206.90
     (5 × $841.38), chain-verified; every hunt line recomputed at the
     new scale, the slots→wall-clock correction (≈32 min staleness
-    gate, not ~60), and the predictor-replay verdict (inert)
+    gate, not ~60), and the predictor-replay verdict (inert); plus
+    the same-day exit of the all-in leg (+$1.141099 realized, not a
+    capture) and the armed-live posture that followed
 - [`site/`](site/) — the sources of the interactive pages served at
   bounty.clawdcompute.us: `round4.html` (/round4), `round3.html`
   (/round3), `round2.html` (/round2).
@@ -75,9 +82,10 @@ more than you put in, on-chain, or it doesn't count.
 - Everything execution-shaped runs on a local fork of live state first.
   Zero-loss gate: no mainnet signature until a full mainnet-parameter
   simulation of the exact observed pattern clears.
-- The standing sentinel is **monitor-only with its trigger disabled**.
-  This record is research and monitoring; it is not a how-to for arming
-  anything, and the live mechanics are deliberately not documented here.
+- The standing sentinel is now **armed-live** and continues the
+  hunt autonomously (cycle 2, flat). This record is research and
+  monitoring; it is not a how-to for arming anything, and the live
+  mechanics are deliberately not documented here.
 
 ## Ground rules of the hunt
 

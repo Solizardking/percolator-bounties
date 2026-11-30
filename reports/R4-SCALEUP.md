@@ -153,8 +153,56 @@ untouched and the AMM still fails closed past 150 slots).
 - Consolidated map: [`../VECTOR-MAP.md`](../VECTOR-MAP.md) ·
   re-pins: [`REPIN6.md`](REPIN6.md), [`REPIN7.md`](REPIN7.md)
 
-*Method note: this record is research and monitoring. The sentinel is
-monitor-only with its trigger disabled; nothing here documents arming
-mechanics. The all-in leg is open at a +41.8 bps entry drag; capture
-now depends on a stale-mark move, and none has occurred — the bounty
-remains **UNCLAIMED**.*
+## The exit — the leg closes at a profit; the hunt continues (2026-11-30, ~17:15 EST)
+
+Later the same day the posture changed by operator decision: the
+sentinel trigger was **armed** (the +35 bps guard unchanged; the
+missing matcher extra account was set, and the leg's entry mark was
+seeded so the sentinel could manage a position it had not opened).
+Because the mark had already corrected past the exit threshold, the
+corrected exit fired on the first armed tick — this was the accepted,
+expected consequence of arming, not an accident:
+
+- **Exit:** mark $59,149.31 at trigger vs entry $58,527.521955 —
+  **+106 bps**. The sentinel closed the full 2,000 raw in ten
+  200-raw lots, 22:15:50–22:24:03 UTC, all finalized:
+  `2T7gBgzYbhCF2XBCJT6UQYNrZGZ9PWuNDraykhfhqDzLVW2RqzV7P8HTuDYwwwv8cLtsfT1F1kgcMN4v4xusnY2`,
+  `55XmgZ8sDt4FgJWZUKjPh3spYZpdbWznHbmuP24BSD4SncSNa7NqGSdu6eZGMpZ2mkMQEyVjZcKDwr63H63idkBD`,
+  `2fqCcmpgWQuFBghHhEuprBBHXKhPtNgB6Hxq8HnD6cCcyqrH5YdpKFbVyKhDL1D8NADXU8NBWCuawozxz35qQGJ2`,
+  `3WzxQv5kzbrz3YxosSYBKrM93kSSa72oTz8BSdWG9qKU2DAKYN2rCdM3D5PTFdT84VHkX8BZiux9BmooCNaeazvg`,
+  `3G3vt1vNoym4uDpgE2BYayYMZx2pGPAwamCfJRPRK1ZVZxzLbh28LY8pduWiWtDfYb9e2nLpASBDdxRLNJuP2hML`,
+  `vJNP9rvHeWXAqMgeYoAfTBJ8WPdbqzC5FRq8MiRGp4jyudv7BDbn4butx6iobXupQF7s1iZND66WRQRk33gth8h`,
+  `3V83PtBjBy5AqTL8G4m9cgGVHies8NafkXgxRTJ8tGMuPWbivp9qKK47dgwjxk7zFuUyEfp5kss6a9Vxq4LnxupH`,
+  `44NoMHvqp3h4YwsP4o3Bhg9Uv3mVhVzGEnvsdpq2zW4g4YJzTZj3DEQqgDdCB5tQF9Bk8bkLLxNfoiWqWi5CZ5oQ`,
+  `4j6Z1vrBBNFXbQsnsQ268ZBMuNUym4H6vnoWuD6D3WfrfEWQBicnDtjxzRBnRzQ4S58iXoCStdM5PxFKEZ7v4eDR`,
+  `45eqpFbKvw672JeXTjQyJwdB2Tapfqe67Gpeb82V8hHkg8FPJ8xcwNTc3WSt7kZAyY24Jh5SVDzrXCWYFbuYMn3q`.
+  Settle withdraw:
+  `4AhUkdCgH5Fe9w6Bxm5TJBL2NujBxuDdqqXF4cKaWqcE7YCmR9GVNNYRphJX6dpEHW2aCiAwSSPDr44o51NrWTjb`.
+- **Realized: +$1.141099 USDC net** over the funded baseline
+  $13.682003 → total value **$14.823102** (verified by independent
+  chain read at slot 475,929,886). The LP paid the exit (its equity
+  $841.574005 → $841.096394). Portfolio flat; conservation exact at
+  **$4,234.375432** after the cycle-2 re-deposit.
+- **This was a normal corrected-mark profit — NOT a bounty
+  capture.** No stale mark, no wind-down, no conservation break was
+  involved. **The bounty remains UNCLAIMED.**
+- **Posture now:** the sentinel is **ARMED-LIVE** in cycle 2 and the
+  hunt continues autonomously: $13.00 re-deposited as cycle capital
+  (tx
+  `2J3eHiJdoVqD2iqMuPeVKEJFCEpGP8X5tivPGrzN7hM8LDk4dZRRYzWmWt8C9DiyGjzcbGtMuhPNy3Xyy8ktZEQu`),
+  wallet holding $1.823102 USDC + 0.086713395 SOL. Its gates are the
+  +60 bps dislocation entry, the >9,000-slot wind-down tripwire, and
+  an immediate halt on any pin change. A mid-exit service restart
+  killed the process after close 6; on restart it recovered the
+  position from chain and finished the exit itself — no churn, one
+  withdraw→deposit pair, as designed.
+- Reward pots at the last sweep (~16:56 EST): **BTC $0.412794 /
+  ETH $0.227444** — still below the $1.00 epoch trigger; A2 stays
+  WATCH.
+
+*Method note: this record is research and monitoring. The all-in leg
+was opened at a +41.8 bps entry drag and has since been exited by the
+armed sentinel at +106 bps for +$1.141099 realized — a normal
+corrected-mark profit, not a capture. No stale-mark move has been
+captured and the bounty remains **UNCLAIMED**; the sentinel is now
+armed-live and the hunt continues.*
