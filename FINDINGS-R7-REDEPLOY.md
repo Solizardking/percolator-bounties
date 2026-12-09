@@ -69,6 +69,9 @@ the old build; none mismatches.
 - Full conservation `V == SPL == C+I+R+F+B` was **not** recomputed this
   pass (REPIN8 carries the SPL vault address only truncated); the four
   buffer/insurance prize amounts above are byte-identical to the REPIN8 pin.
+  **→ Now closed in [`reports/VERIFY9-R7.md`](reports/VERIFY9-R7.md):**
+  conservation is exact on the live c1edaff state (`V = SPL = C+I+R+F+B =
+  6990421267`) and stays exact under a ±40–60% adverse keeper-driven mark walk.
 
 ## 3. Verdict
 
