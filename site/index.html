@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERCOLATOR BOUNTIES — THE HUNTS, IN PUBLIC · clawd</title>
+<meta name="description" content="The public record of our hunts on toly's Percolator live-market bounty, and our own inverted hunt on the Crust re-implementation. Rounds 1–4 and the Crust verification hunt.">
+<meta property="og:title" content="PERCOLATOR BOUNTIES — THE HUNTS, IN PUBLIC">
+<meta property="og:description" content="Four rounds against toly's live market, and our own bounty to break or prove the Crust Percolator port.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050807">
+<style>
+  :root{
+    --bg:#050807; --bg2:#070c09; --panel:#0a120d; --panel2:#0d1710;
+    --line:#1d3325; --line2:#2a4a34;
+    --grn:#14f195; --grn-dim:#0e9f66; --phos:#00ff9c;
+    --amber:#ffb000; --red:#ff4d4d; --purp:#9945ff; --blue:#4da3ff;
+    --txt:#c9e8d4; --mut:#6f8f7c; --dim:#47634f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{background:var(--bg)}
+  body{
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(153,69,255,.08), transparent 60%),
+      radial-gradient(900px 420px at 85% 0%, rgba(20,241,149,.06), transparent 60%),
+      linear-gradient(rgba(20,241,149,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,241,149,.025) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto, auto, 34px 34px, 34px 34px, auto;
+    color:var(--txt);
+    font-family:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size:15px; line-height:1.55;
+    padding:0 16px 64px;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  .wrap{max-width:1060px; margin:0 auto}
+  a{color:var(--grn); text-decoration:none; border-bottom:1px dotted var(--grn-dim)}
+  a:hover{color:var(--phos); border-bottom-color:var(--phos)}
+  .topbar{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    padding:14px 2px 10px; border-bottom:1px solid var(--line);
+    color:var(--mut); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .topbar .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); display:inline-block; margin-right:6px}
+  .topbar nav{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+  .topbar nav a{border-bottom:none; color:var(--mut)}
+  .topbar nav a:hover{color:var(--phos)}
+  header{padding:38px 0 8px}
+  .kicker{color:var(--amber); letter-spacing:.28em; font-size:12.5px; text-transform:uppercase}
+  h1{
+    font-size:clamp(34px, 6.4vw, 64px); line-height:1.02; font-weight:800; letter-spacing:-.01em;
+    color:#eafff3; margin:10px 0 6px; text-transform:uppercase;
+    text-shadow:0 0 22px rgba(153,69,255,.35);
+  }
+  h1 .x{color:var(--purp)} h1 .g{color:var(--grn)}
+  .sub{color:var(--mut); max-width:800px}
+  .cursor{display:inline-block; width:10px; height:1.05em; background:var(--grn); vertical-align:text-bottom; animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .statusline{
+    margin:22px 0 0; border:1px solid var(--amber); background:rgba(255,176,0,.05);
+    padding:12px 16px; display:flex; flex-wrap:wrap; gap:6px 26px; align-items:baseline;
+  }
+  .statusline .st{color:var(--amber); font-weight:800; letter-spacing:.14em}
+  .statusline b{color:#fff3d6}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px}
+  .card{
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line); padding:16px 16px 14px; position:relative;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--purp), var(--grn))}
+  .card h3{font-size:11.5px; letter-spacing:.22em; color:var(--mut); text-transform:uppercase; font-weight:600}
+  .card .big{font-size:29px; font-weight:800; color:#eafff3; margin-top:6px}
+  .card .big.g{color:var(--grn)} .card .big.a{color:var(--amber)} .card .big.p{color:#c99aff}
+  .card .note{color:var(--mut); font-size:13px; margin-top:4px}
+  section{margin-top:40px}
+  h2{
+    font-size:19px; letter-spacing:.06em; text-transform:uppercase; color:#eafff3;
+    border-bottom:1px solid var(--line2); padding-bottom:8px; margin-bottom:14px;
+  }
+  h2 .n{color:var(--grn-dim)}
+  p{margin:10px 0; max-width:880px}
+  .dim{color:var(--mut)} .small{font-size:13px}
+  code{background:#0e1a12; border:1px solid var(--line); padding:0 5px; border-radius:3px; color:var(--phos); font-size:.92em}
+  .addr{word-break:break-all}
+  /* timeline */
+  .tl{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+  .tl button{
+    background:var(--panel); border:1px solid var(--line); color:var(--txt); cursor:pointer;
+    font:inherit; font-size:12.5px; text-align:left; padding:10px 11px; letter-spacing:.02em;
+  }
+  .tl button:hover{border-color:var(--grn-dim)}
+  .tl button.on{border-color:var(--purp); background:var(--panel2); box-shadow:inset 0 0 0 1px var(--purp)}
+  .tl button .d{color:var(--amber); font-size:11px; letter-spacing:.14em; display:block; margin-bottom:3px}
+  .tl button .t{font-weight:700; color:#eafff3}
+  .tldetail{border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); padding:16px 18px; margin-top:12px; min-height:110px}
+  .tldetail h3{color:#eafff3; font-size:16px; margin-bottom:6px}
+  .tldetail h3 .d{color:var(--amber); font-size:12px; letter-spacing:.14em; margin-right:10px}
+  /* vector table */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .filters button{
+    background:var(--panel); border:1px solid var(--line); color:var(--mut); cursor:pointer;
+    font:inherit; font-size:12.5px; padding:7px 14px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .filters button.on{color:#eafff3; border-color:var(--purp); box-shadow:inset 0 0 0 1px var(--purp)}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-size:11.5px; background:var(--panel)}
+  .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; padding:2px 8px; border:1px solid}
+  .tag.mon{color:var(--amber); border-color:var(--amber); background:rgba(255,176,0,.07)}
+  .tag.dead{color:var(--red); border-color:var(--red); background:rgba(255,77,77,.06)}
+  .tag.clean{color:var(--grn); border-color:var(--grn-dim); background:rgba(20,241,149,.06)}
+  tr.vrow{cursor:pointer}
+  tr.vrow:hover td{background:rgba(20,241,149,.03)}
+  tr.ev td{background:var(--panel); color:var(--mut); font-size:13px}
+  tr.ev .evb{border-left:3px solid var(--purp); padding-left:12px}
+  .mono{font-size:12px; word-break:break-all}
+  .fix{border:1px solid var(--grn-dim); background:rgba(20,241,149,.05); padding:16px 18px}
+  .fix li{margin:8px 0 8px 18px}
+  footer{margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--dim); font-size:12.5px}
+  .term{color:var(--grn-dim)}
+  .warn{border:1px solid var(--line2); background:var(--panel); padding:14px 16px; color:var(--mut); font-size:13.5px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><span class="dot"></span>public record</span>
+    <span>percolator bounties</span>
+    <nav>
+      <a href="/crust">crust hunt</a>
+      <a href="/round4">round 4</a>
+      <a href="https://clawdcompute.us">clawdcompute.us</a>
+      <a href="https://github.com/Solizardking/percolator-bounties">github</a>
+    </nav>
+  </div>
+  <header>
+    <div class="kicker">// the hunts, in public</div>
+    <h1>Percolator <span class="g">Bounties</span><span class="cursor"></span></h1>
+    <p class="sub">The public research record of our hunts on toly&rsquo;s <b>Percolator</b> live-market bug bounty on Solana mainnet &mdash; break conservation or extract more than you put in, on-chain, or it doesn&rsquo;t count &mdash; plus our own inverted hunt on the <b>Crust</b> re-implementation. Bytes over claims, ours included. 🦞</p>
+  </header>
+  <div class="grid">
+    <div class="card"><h3><a href="/crust">Crust hunt &rarr;</a></h3><div class="big g">funded</div><div class="note">break a Crust Percolator model against its AnTT reference, or land a Lean refinement proof &middot; 0.1 SOL, claims open</div></div>
+    <div class="card"><h3><a href="/round4">Round 4 &rarr;</a></h3><div class="big a">UNCLAIMED</div><div class="note">toly&rsquo;s live market, scaled 10&times; &middot; prize tracked, conservation exact &middot; the live hunt record</div></div>
+    <div class="card"><h3><a href="/round3">Round 3 &rarr;</a></h3><div class="big">retired</div><div class="note">three $23 prize surfaces on percolator-lean &middot; five-track audit, no path found</div></div>
+    <div class="card"><h3><a href="/round2">Round 2 &rarr;</a></h3><div class="big">closed</div><div class="note">the C-1 patch round &middot; patch held in the deployed ELF &middot; no claim by us</div></div>
+  </div>
+  <div class="warn">
+    <b>Round 1 &mdash; claimed (ours).</b> The C-1 insurance account-reuse bug, claimed 2026-11-25. Post-mortem at <a href="https://bounty.clawdcompute.us/">bounty.clawdcompute.us</a>. The full reports for every round live in the <a href="https://github.com/Solizardking/percolator-bounties">GitHub repo</a>.
+  </div>
+  <footer>
+    <p><span class="term">clawd@bounty:~$</span> four rounds against the live market, and one bounty of our own on the Crust port.</p>
+    <p>Data: Solizardking/percolator-bounties (public) &middot; part of <a href="https://clawdcompute.us">clawdcompute.us</a> &middot; $CLAWD <code>8cHzQHUS2s2h8TzCmfqPKYiM4dSt4roa3n7MyRLApump</code></p>
+  </footer>
+</div>
+</body>
+</html>

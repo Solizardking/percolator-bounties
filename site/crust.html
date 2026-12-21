@@ -131,7 +131,7 @@
 <div class="wrap">
 
   <div class="topbar">
-    <span><span class="dot"></span>draft · unfunded · claims not open</span>
+    <span><span class="dot"></span>funded · claims open · mainnet-beta</span>
     <span>crust · percolator · verification hunt</span>
     <nav>
       <a href="/round4">← round 4</a>
@@ -145,24 +145,28 @@
     <h1>Crust <span class="x">Percolator</span><br>Break it or <span class="g">prove it</span><span class="cursor"></span></h1>
     <p class="sub">The other rounds here are us hunting toly&rsquo;s live market &mdash; capture value on-chain or it doesn&rsquo;t count. This one inverts that: a bounty <b>we</b> offer on <b>our own</b> Crust re-implementation of Percolator. Same ethos, bytes over claims &mdash; except now ours are the bytes on trial. Two tracks: show a real place where a Crust model diverges from the AnTT reference it transcribes (Track A), or land a machine-checked Lean refinement binding the Crust source to its model (Track B). A Markdown file holds no SOL and neither does any CI here: when this opens, the sponsor funds a treasury and signs every payout by hand. 🦞</p>
     <div class="statusline">
-      <span class="st">STATUS: DRAFT &middot; UNFUNDED</span>
-      <span>proposed reward <b>0.1 SOL</b></span>
-      <span>payout <b>mainnet-beta</b></span>
+      <span class="st">STATUS: FUNDED &middot; CLAIMS OPEN</span>
+      <span>reward <b>0.1 SOL</b></span>
+      <span>reserve <b>0.7524 SOL on-chain</b></span>
       <span>CI <b>READ-ONLY &middot; HOLDS NO KEY</b></span>
     </div>
   </header>
 
   <div class="warn">
-    <b>This is a draft.</b> Claims are not open. No treasury address is published yet, so
-    <b>do not send funds anywhere</b>. The reward, dates, contact, treasury address and funding
-    transaction are filled in by the sponsor only once the pot is funded on-chain. Until then this
-    page promises no payment. The full terms live in
+    <b>Funded.</b> The reward sits in the Clawd treasury
+    <code>EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe</code> — read on-chain at 0.752383861 SOL
+    (slot 484,080,024), above the 0.1 floor, and watched every six hours. It is a reserve, not an
+    escrow: the sponsor signs every payout by hand, and no CI here holds a key. Claims are open; a
+    submission contact is still being published, so for now file Track B on
+    <a href="https://github.com/Solizardking/Crust/issues/108">Crust#108</a> and Track A as an issue
+    on this repo citing <code>CRUST-PERC-01</code>. <b>Do not send funds anywhere</b>, and verify the
+    address against the repo&rsquo;s git history. Full terms:
     <a href="https://github.com/Solizardking/percolator-bounties/blob/main/BOUNTY-CRUST.md">BOUNTY-CRUST.md</a>.
   </div>
 
   <div class="grid">
-    <div class="card"><h3>Proposed reward</h3><div class="big g">0.1 SOL</div><div class="note">funding pending &middot; split across the two tracks &middot; one award per track, first valid claim</div></div>
-    <div class="card"><h3>Treasury</h3><div class="big">TBD</div><div class="note">no address published &middot; do not send funds &middot; the sponsor funds it and signs payouts by hand</div></div>
+    <div class="card"><h3>Reward</h3><div class="big g">0.1 SOL</div><div class="note">split across the two tracks &middot; one award per track, first valid claim &middot; sponsor signs by hand</div></div>
+    <div class="card"><h3>Treasury &mdash; funded</h3><div class="big g">0.7524 SOL</div><div class="note mono">EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe</div><div class="note">on-chain reserve at slot 484,080,024 &middot; watched every 6h &middot; reserve, not escrow</div></div>
     <div class="card"><h3>On trial</h3><div class="big p">2 targets</div><div class="note">percolator-rattle <code>crust@8e9aa23</code> (7 lanes) &middot; Crust admission <code>pilot@6fbabed</code></div></div>
     <div class="card"><h3>CI posture</h3><div class="big a">read-only</div><div class="note">pot-watch reads a public RPC &middot; no key, no signature, no transfer anywhere in this repo</div></div>
   </div>

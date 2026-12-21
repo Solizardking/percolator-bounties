@@ -1,6 +1,6 @@
 # Crust Percolator verification hunt — our own bounty 🦞
 
-**Status: DRAFT · UNFUNDED · CLAIMS NOT OPEN**
+**Status: FUNDED · CLAIMS OPEN (pending a published contact)**
 
 The other rounds in this repo are us *hunting* toly's live Percolator
 market — break conservation on-chain or it doesn't count. This hunt turns
@@ -8,27 +8,31 @@ the gun around: it is a bounty **we** offer on **our own** work, the Crust
 re-implementation of Percolator. Same ethos, inverted. Bytes over claims —
 now ours are the bytes on trial.
 
-A Markdown file holds no SOL. When this opens, the reward sits in a
-dedicated Solana treasury the sponsor funds and signs from. The address and
-funding transaction below document the reserve; they create no escrow and no
-automatic payout. The sponsor signs the eventual payment by hand, in their
-own wallet. Nothing in this repo or its CI ever holds a key.
+A Markdown file holds no SOL. The reward sits in a dedicated Solana treasury
+the sponsor funds and signs from. The address below is the reserve; it is not
+an escrow and triggers no automatic payout. The sponsor signs the eventual
+payment by hand, in their own wallet. Nothing in this repo or its CI ever
+holds a key — the pot-watch only reads this address.
 
 | Field | Value |
 | --- | --- |
 | Hunt ID | CRUST-PERC-01 |
-| Proposed reward | 0.1 SOL total, funding pending (split across the two tracks below) |
+| Reward | 0.1 SOL total (split across the two tracks below) |
 | Awards | One per track, first valid claim |
 | Payout network | Solana mainnet-beta |
-| Treasury (public address) | TBD — do not send funds |
-| Funding transaction | TBD |
-| Opens / deadline (UTC) | TBD |
-| Submission / review contact | TBD |
-| Sponsor | TBD |
+| Treasury (public address) | `EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe` |
+| Reserve (on-chain read) | 0.752383861 SOL at slot 484,080,024 — above the 0.1 floor |
+| Opens / deadline (UTC) | Open; deadline TBD |
+| Submission / review contact | TBD — see below |
+| Sponsor | the Clawd treasury above |
 
-Claims open only once the sponsor approves the amount, contact and dates,
-funds the treasury with the full reward plus fees, and publishes the funding
-transaction here. Do not send SOL to any address from an unsolicited reply.
+The treasury is funded and the pot-watch reads it every six hours. Claims are
+open, but a submission still needs a published contact: until the sponsor
+posts one (here and on the hunt page), send claims as a comment on
+[issue Solizardking/Crust#108](https://github.com/Solizardking/Crust/issues/108)
+for Track B, or open an issue on this repo referencing `CRUST-PERC-01` for
+Track A. Do not send SOL to any address from an unsolicited reply, and verify
+the treasury address against this file's git history before trusting it.
 
 ## What's on trial
 

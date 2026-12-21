@@ -1,0 +1,66 @@
+name: Deploy site to GitHub Pages
+
+# Publishes the static hunt pages in site/ to GitHub Pages. Each site/NAME.html is
+# served at the clean path /NAME (via NAME/index.html), and site/index.html at the
+# root, so the existing /round4-style links keep working. Read-only: it builds and
+# deploys static HTML and runs no project code.
+#
+# One-time setup: repository Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions". This workflow then runs on every push to main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Assemble _site with clean paths
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          for f in site/*.html; do
+            name="$(basename "$f" .html)"
+            if [ "$name" = "index" ]; then
+              cp "$f" _site/index.html
+            else
+              mkdir -p "_site/$name"
+              cp "$f" "_site/$name/index.html"
+            fi
+          done
+          # GitHub Pages is not Jekyll here; keep it from processing the tree.
+          touch _site/.nojekyll
+          ls -R _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
