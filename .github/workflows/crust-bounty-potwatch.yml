@@ -4,11 +4,10 @@ name: Crust bounty pot watch
 # It reads the treasury balance from a PUBLIC Solana RPC and confirms the reward
 # is still funded. It holds NO key, signs nothing, and sends no transaction.
 #
-# Enable only after the sponsor has funded the treasury:
-#   1. Set repository variable CRUST_BOUNTY_TREASURY to the treasury public key.
-#   2. Set repository variable CRUST_BOUNTY_POTWATCH_ENABLED to 1.
-#   3. Optionally set CRUST_BOUNTY_RPC to a public RPC URL (no embedded key).
-# Both are plain variables, never secrets: this flow must never be given a key.
+# The treasury EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe is funded, so this runs by
+# default. To point it elsewhere or pause it, set the plain repository variables
+# CRUST_BOUNTY_TREASURY, CRUST_BOUNTY_POTWATCH_ENABLED (0 to pause) and optionally
+# CRUST_BOUNTY_RPC (a public RPC URL, no embedded key). Never give this flow a key.
 
 on:
   workflow_dispatch:
@@ -33,8 +32,8 @@ jobs:
           persist-credentials: false
       - name: Watch the reserve (read-only, no key)
         env:
-          ENABLED: ${{ vars.CRUST_BOUNTY_POTWATCH_ENABLED }}
-          TREASURY: ${{ vars.CRUST_BOUNTY_TREASURY }}
+          ENABLED: ${{ vars.CRUST_BOUNTY_POTWATCH_ENABLED || '1' }}
+          TREASURY: ${{ vars.CRUST_BOUNTY_TREASURY || 'EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe' }}
           RPC: ${{ vars.CRUST_BOUNTY_RPC }}
         run: |
           test "$ENABLED" = 1 || { echo "Pot watch not enabled; treasury unfunded."; exit 0; }
