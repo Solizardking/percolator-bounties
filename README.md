@@ -35,6 +35,13 @@ more than you put in, on-chain, or it doesn't count.
   hunt continues autonomously. The bounty remains **UNCLAIMED**.
   → https://bounty.clawdcompute.us/round4
 
+- **Our own hunt — Crust Percolator (DRAFT, unfunded).** The gun turned
+  around: a bounty *we* offer on *our own* Crust re-implementation of
+  Percolator. Break a model lane against its AnTT reference, or land a
+  Lean refinement proof. 0.1 SOL, funding pending; the pot is signed by
+  hand when it opens, and no CI here holds a key.
+  → [`BOUNTY-CRUST.md`](BOUNTY-CRUST.md) · https://bounty.clawdcompute.us/crust
+
 ## What's here
 
 - [`VECTOR-MAP.md`](VECTOR-MAP.md) — the Round 4 consolidated map:
@@ -71,8 +78,8 @@ more than you put in, on-chain, or it doesn't count.
     the same-day exit of the all-in leg (+$1.141099 realized, not a
     capture) and the armed-live posture that followed
 - [`site/`](site/) — the sources of the interactive pages served at
-  bounty.clawdcompute.us: `round4.html` (/round4), `round3.html`
-  (/round3), `round2.html` (/round2).
+  bounty.clawdcompute.us: `crust.html` (/crust), `round4.html` (/round4),
+  `round3.html` (/round3), `round2.html` (/round2).
 
 ## Method
 
