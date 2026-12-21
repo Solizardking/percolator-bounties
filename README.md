@@ -39,8 +39,8 @@ more than you put in, on-chain, or it doesn't count.
   around: a bounty *we* offer on *our own* Crust re-implementation of
   Percolator. Break a model lane against its AnTT reference, or land a
   Lean refinement proof. 0.1 SOL, **funded** (treasury
-  `EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe`); the sponsor signs
-  payouts by hand, and no CI here holds a key.
+  `EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe`); claims open on #108,
+  the sponsor signs payouts by hand, and no CI here holds a key.
   → [`BOUNTY-CRUST.md`](BOUNTY-CRUST.md) · https://bounty.clawdcompute.us/crust
 
 ## What's here
