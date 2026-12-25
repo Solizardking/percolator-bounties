@@ -1,0 +1,48 @@
+# Round 11 vault-freeze evidence: fix commits unreachable in deployed f55ecf6
+
+Repository: https://github.com/aeyakovenko/percolator-lean
+Generated: 2026-12-25T16:45:10Z
+
+```
+$ git merge-base --is-ancestor f55ecf6e HEAD && echo ancestor-of-HEAD:true
+ancestor-of-HEAD:true
+
+$ git show -s --format='%H  %ci  %s' f55ecf6e
+f55ecf6e1418a4035e3b4e20f526f3f6db8f493d  2026-12-11 18:42:14 +0000  vault: enforce live-mark on deposits and un-griefable AMM exit/cancel with pending-share accounting
+
+$ git merge-base --is-ancestor 14c4c525 f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=14c4c5259d3e1488a594f42d914cdde8e802c6f9  date=2026-12-16 01:05:53 +0000  title=fix(#194): vault Op 9 SettleMaturedWithdrawVault so dust pending cannot pin the AMM exit
+
+$ git merge-base --is-ancestor 1ca509f0 f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=1ca509f0aa192289cf5ee38450b5b09d9bd97322  date=2026-12-22 12:03:49 +0000  title=fix(#367): bind Ops 7/8 to the configured AMM context and prove the pre-arm gate
+
+$ git merge-base --is-ancestor fb781d85 f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=fb781d85edf1e770fdd4208b423bc560977247fb  date=2026-12-22 12:03:23 +0000  title=fix(#367): a dust request can no longer keep Op 8 from reopening the AMM
+
+$ git merge-base --is-ancestor 5dc01fcb f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=5dc01fcbe5c19e0016ae529cfa8b33c9ddaf4706  date=2026-12-22 15:23:27 +0000  title=fix(#378): a cancel can no longer shrink the armed snapshot to a dust remnant
+
+$ git merge-base --is-ancestor a5dd64bb f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=a5dd64bb71e4e3969094acd6af474f930153ccc7  date=2026-12-15 16:33:29 +0000  title=fix(Vault,Verify): #189 reject CancelVaultAmmExit while totalPendingShares > 0 (+ proofs & re-certified ELF)
+
+$ git merge-base --is-ancestor 12262dc5 f55ecf6e ; echo $?   # 0 = fix IS in deployed code, 1 = fix is NOT (live bug)
+exit=1  (NOT in f55ecf6 — unfixed in live code, permanently (upgrade key burned 2026-12-12))
+full_sha=12262dc58d8d15a58d4d594a8815e33ce96d8a4d  date=2026-12-15 04:12:50 +0000  title=fix(Vault): #181 reject CancelVaultAmmExit after unlock while totalPendingShares > 0 (+ compiled PDD proof & witness)
+
+$ git show f55ecf6e:Percolator/PercolatorVault.lean | grep -nE "op == [0-9]"
+1670:  if op == 0 then handleInitVault input
+1671:  else if op == 1 then handleSetVaultMatcher input
+1672:  else if op == 2 then handleDepositVault input
+1673:  else if op == 3 then handleWithdrawVault input
+1674:  else if op == 4 then handleVaultTakeoverLiquidate input
+1675:  else if op == 5 then handleRequestWithdrawVault input
+1676:  else if op == 6 then handleCancelWithdrawVault input
+1677:  else if op == 7 then handleRequestVaultAmmExit input
+1678:  else if op == 8 then handleCancelVaultAmmExit input
+# -> dispatch tops out at op 8; no op 9 (SettleMaturedWithdrawVault) exists in deployed code
+```
