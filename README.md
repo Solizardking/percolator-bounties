@@ -35,6 +35,15 @@ more than you put in, on-chain, or it doesn't count.
   hunt continues autonomously. The bounty remains **UNCLAIMED**.
   → https://bounty.clawdcompute.us/round4
 
+- **Round 11 — UNCLAIMED (ours; a glory-challenge finding, no capture).**
+  The live `PercolatorVault` (`f55ecf6`, upgrade key burned 2026-12-12) sits
+  below **five** of its own upstream fixes to the permissionless AMM-exit
+  trigger (ops 7/8) — `#181`, `#189`, `#194`, `#367` ×2 and `#378` — each
+  confirmed by `git merge-base --is-ancestor` to be absent from the deployed
+  commit and therefore permanently unreachable. The deployed dispatch
+  structurally has no op 9. Conservation is untouched; nothing was executed
+  on mainnet. → [`reports/ROUND11.md`](reports/ROUND11.md)
+
 - **Our own hunt — Crust Percolator (DRAFT, unfunded).** The gun turned
   around: a bounty *we* offer on *our own* Crust re-implementation of
   Percolator. Break a model lane against its AnTT reference, or land a
@@ -78,6 +87,12 @@ more than you put in, on-chain, or it doesn't count.
     gate, not ~60), and the predictor-replay verdict (inert); plus
     the same-day exit of the all-in leg (+$1.141099 realized, not a
     capture) and the armed-live posture that followed
+  - `ROUND11.md` + `round11/` — the live vault (`f55ecf6`) sits below
+    five of its own upstream AMM-exit-grief fixes (`#181`/`#189`/`#194`/
+    `#367`×2/`#378`), all confirmed absent by `git merge-base
+    --is-ancestor`; deployed-commit Lean sources and the raw ancestor-check
+    output included as evidence. Glory-challenge class, no capture, nothing
+    executed on mainnet
 - [`site/`](site/) — the sources of the interactive pages served at
   bounty.clawdcompute.us: `crust.html` (/crust), `round4.html` (/round4),
   `round3.html` (/round3), `round2.html` (/round2).
